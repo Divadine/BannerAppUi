@@ -39,7 +39,7 @@ class HomeControllers {
   }
 
   void onBannerTap(BannerModel item) {
-     AppRoutes.pushNamed(AppRoutes.selectedTemplateScreen,);
+     AppRoutes.pushNamed(AppRoutes.selectedTemplateScreen,arguments: item,);
   }
 
   void onExplore(OfferModel item) {

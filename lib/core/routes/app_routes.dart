@@ -130,7 +130,12 @@ class AppRoutes {
          path: '/selectedTemplateScreen',
          name: selectedTemplateScreen,
          builder: (context, state) {
-           final banner = state.extra as BannerModel;
+           final banner = state.extra as BannerModel?;
+           if (banner == null) {
+             return const Scaffold(
+               body: Center(child: Text('Banner not found')),
+             );
+           }
            return SelectedTemplateScreen(banner: banner);
          },
        ),

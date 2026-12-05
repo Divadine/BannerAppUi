@@ -104,7 +104,7 @@ class _SelectedTemplateScreenState extends ConsumerState<SelectedTemplateScreen>
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    categoryLabel!,
+                    categoryLabel ?? '',
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w500,
