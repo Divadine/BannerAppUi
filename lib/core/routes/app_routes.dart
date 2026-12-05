@@ -1,0 +1,256 @@
+
+import 'package:banner_app/core/constants/enum/verification_type.dart';
+import 'package:banner_app/core/utils/app_utils.dart';
+import 'package:banner_app/features/auth/login/view/login_screen.dart';
+import 'package:banner_app/features/auth/onboarding/screens/on_boarding.dart';
+import 'package:banner_app/features/auth/otp/view/login_otp_screen.dart';
+import 'package:banner_app/features/auth/profile/view/profile_screen.dart';
+import 'package:banner_app/features/auth/signup/view/signup_screen.dart';
+import 'package:banner_app/features/auth/verify_mail_phone_otp/view/number_mail_otp_screen.dart';
+import 'package:banner_app/features/category/selected_category_banner/view/selected_cat_screen.dart';
+import 'package:banner_app/features/category/selected_template/view/selected_template_screen.dart';
+import 'package:banner_app/features/downloads/image_preview/image_preview.dart';
+import 'package:banner_app/features/downloads/model/download_model.dart';
+import 'package:banner_app/features/downloads/view/download_screen.dart';
+import 'package:banner_app/features/home/models/banner_model.dart';
+import 'package:banner_app/features/home/views/home_screen.dart';
+import 'package:banner_app/features/home_search/view/search_screen.dart';
+import 'package:banner_app/features/main/main_screen.dart';
+import 'package:banner_app/features/order_form/view/firstform/first_form_screen.dart';
+import 'package:banner_app/features/order_form/view/fourthform/fourth_form_screen.dart';
+import 'package:banner_app/features/order_form/view/order_detail/view/view_details_screen.dart';
+import 'package:banner_app/features/order_form/view/order_sucess/view/order_sucess_screen.dart';
+import 'package:banner_app/features/order_form/view/preview/preview_screen.dart';
+import 'package:banner_app/features/order_form/view/price_summary/view/price_summary_screen.dart';
+import 'package:banner_app/features/order_form/view/secondform/second_form_screen.dart';
+import 'package:banner_app/features/order_form/view/thirdform/third_form_screen.dart';
+import 'package:banner_app/features/preference_choose/models/preference_model.dart';
+import 'package:banner_app/features/preference_choose/views/preference_screen.dart';
+import 'package:banner_app/features/request/model/request_modal.dart';
+import 'package:banner_app/features/request/view/request_screen.dart';
+import 'package:banner_app/features/upload/view/preview_screen_with_photo.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/order_form/view/advance_payment/view/advance_payment_screen.dart';
+
+class AppRoutes {
+
+  static const onBoardingScreen = "/onBoardingScreen";
+  static const loginScreen = "/loginScreen";
+  static const signUpScreen = "/signUpScreen";
+  static const otpScreen = "/otpScreen";
+  static const profileScreen = "/profileScreen";
+  static const numberVerifyOtpScreen = "/numberVerifyOtpScreen";
+  static const preferenceScreen = "/preferenceScreen";
+  static const homeScreen = "/homeScreen";
+  static const searchScreen = "/searchScreen";
+  static const selectedTemplateScreen = "/selectedTemplateScreen";
+  static const mainScreen = "/mainScreen";
+  static const categoryBannerScreen = "/categoryBannerScreen";
+  static const firstFormScreen = "/firstFormScreen";
+  static const secondFormScreen = "/secondFormScreen";
+  static const thirdFormScreen = "/thirdFormScreen";
+  static const fourthFormScreen = "/fourthFormScreen";
+  static const previewScreen = "/previewScreen";
+  static const priceSummaryScreen = "/priceSummaryScreen";
+  static const advancePaymentScreen = "/advancePaymentScreen";
+  static const orderSuccessScreen = "/orderSuccessScreen";
+  static const viewDetailsScreen = "/viewDetailsScreen";
+  static const previewUploadScreen = "/previewUploadScreen";
+  static const requestScreen = "/requestScreen";
+  static const downloadsScreen = "/downloadsScreen";
+  static const imageFilePreview = "/imageFilePreview";
+
+ static final GoRouter  router =  GoRouter(
+     navigatorKey: AppUtils.navigatorKey,
+   initialLocation: mainScreen,
+     routes: [
+       GoRoute(
+           path: '/mainScreen',
+          name: mainScreen,
+         builder: (context, state) => MainScreen(),
+       ),
+       GoRoute(
+         path: '/onBoardingScreen',
+         name: onBoardingScreen,
+         builder: (context, state) => OnBoardingScreen(),
+       ),
+
+       GoRoute(
+         path: '/loginScreen',
+         name: loginScreen,
+         builder: (context, state) => LoginScreen(),
+       ),
+
+       GoRoute(
+         path: '/signUpScreen',
+         name: signUpScreen,
+         builder: (context, state) => SignUpScreen(),
+       ),
+
+       GoRoute(
+         path: '/otpScreen',
+         name: otpScreen,
+         builder: (context, state) => OtpScreen(),
+       ),
+
+       GoRoute(
+         path: '/profileScreen',
+         name: profileScreen,
+         builder: (context, state) => ProfileScreen(),
+       ),
+       GoRoute(
+         path: '/numberVerifyOtpScreen',
+         name: numberVerifyOtpScreen,
+         builder: (context, state){
+           final args = state.extra as Map<String, dynamic>;
+           return NumberVerifyOtpScreen(type: args['type'] as OTPType, maskedValue: args['maskedValue'] as String,);
+         }
+       ),
+
+       GoRoute(
+         path: '/preferenceScreen',
+         name: preferenceScreen,
+         builder: (context, state) => PreferencesScreen(),
+       ),
+
+       GoRoute(
+         path: '/homeScreen',
+         name: homeScreen,
+         builder: (context, state) => HomeScreen(),
+       ),
+       GoRoute(
+         path: '/searchScreen',
+         name: searchScreen,
+         builder: (context, state) => SearchScreen(),
+       ),
+
+       GoRoute(
+         path: '/selectedTemplateScreen',
+         name: selectedTemplateScreen,
+         builder: (context, state) {
+           final banner = state.extra as BannerModel;
+           return SelectedTemplateScreen(banner: banner);
+         },
+       ),
+
+       GoRoute(
+           path: '/categoryBannerScreen',
+           name: categoryBannerScreen,
+
+           builder: (context, state) {
+             final category = state.extra as PreferenceModel;
+             return CategoryBannerScreen(category: category,);
+           },
+       ),
+
+       GoRoute(
+         path: '/firstFormScreen',
+         name: firstFormScreen,
+         builder: (context, state) {
+           debugPrint('extra = ${state.extra}');
+           final banner = state.extra as BannerModel?;
+
+           return FirstFormScreen(banner: banner,);
+         }
+       ),
+
+       GoRoute(
+         path: '/secondFormScreen',
+         name: secondFormScreen,
+         builder: (context, state) => SecondFormScreen(),
+       ),
+       GoRoute(
+         path: '/thirdFormScreen',
+         name: thirdFormScreen,
+         builder: (context, state) => ThirdFormScreen(),
+       ),
+       GoRoute(
+         path: '/fourthFormScreen',
+         name: fourthFormScreen,
+         builder: (context, state) => FourthFormScreen(),
+       ),
+       GoRoute(
+         path: '/previewScreen',
+         name: previewScreen,
+         builder: (context, state) => PreviewScreen(),
+       ),
+
+       GoRoute(
+           path: '/priceSummaryScreen',
+           name: priceSummaryScreen,
+           builder: (context, state) => PriceSummaryScreen(),
+       ),
+
+       GoRoute(
+           path: '/advancePaymentScreen',
+           name: advancePaymentScreen,
+           builder: (context, state) => AdvancePaymentScreen(),
+       ),
+
+       GoRoute(
+         path: '/orderSuccessScreen',
+         name: orderSuccessScreen,
+         builder: (context, state) => OrderSuccessScreen(),
+       ),
+
+       GoRoute(
+           path: '/viewDetailsScreen',
+           name: viewDetailsScreen,
+           builder: (context, state) => ViewDetailsScreen(),
+       ),
+       GoRoute(
+         path: '/previewUploadScreen',
+         name: previewUploadScreen,
+         builder: (context, state) {
+           final args = state.extra as String;
+           return PreviewScreenWithPhoto(photo: args,);
+         },
+       ),
+
+       GoRoute(
+         path: '/requestScreen',
+         name: requestScreen,
+         builder: (context, state) => RequestScreen(),
+       ),
+       GoRoute(
+           path: '/downloadsScreen',
+           name: downloadsScreen,
+           builder: (context, state) {
+             final args = state.extra as RequestModal;
+             return DownloadScreen(requestData: args,);
+           }
+       ),
+
+
+       GoRoute(
+         path: '/imageFilePreview',
+         name: imageFilePreview,
+         builder: (context, state) {
+           final args = state.extra as DownloadFile;
+           return  ImagePreview(photo: args,);
+         },
+       ),
+
+     ]
+ );
+
+
+  static void pop([dynamic result]) {
+    router.pop(result);
+  }
+
+  static Future<T?> pushNamed<T>(String name, {dynamic arguments}) {
+    return router.pushNamed<T>(name, extra: arguments);
+  }
+
+  static void replaceNamed(String name, {dynamic arguments}) {
+    router.replaceNamed(name, extra: arguments);
+  }
+
+  static void pushAndRemoveUntil(String name, {dynamic arguments}) {
+    router.go(name, extra: arguments);
+  }
+
+}

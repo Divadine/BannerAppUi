@@ -1,0 +1,78 @@
+class AssetImages {
+
+  static const String onBoard11 = "assets/images/onBoard11.png";
+  static const String onBoard22 = "assets/images/onBoard22.png";
+  static const String onBoard33 = "assets/images/onBoard33.png";
+  static const String loginPicture = "assets/images/loginPicture.png";
+  static const String otpPicture = "assets/images/otpPicture.png";
+  static const String noresults = "assets/images/noresults.png";
+  static const String noresultsFound = "assets/images/noresultsFound.png";
+  static const String ordersuccess = "assets/images/ordersuccess.png";
+  static const String success = "assets/images/success.png";
+  static const String nodownloads = "assets/images/nodownloads.png";
+  static const String nodownloads1 = "assets/images/nodownloads1.png";
+
+
+
+
+  //svg
+
+  static const String backButton = "assets/images/backButton.svg";
+  static const String bannerNotification = "assets/images/bannerNotification.svg";
+  static const String bannerNotificationDot = "assets/images/bannerNotificationDot.svg";
+  static const String dropDown = "assets/images/dropDown.svg";
+  static const String dropUp = "assets/images/dropUp.svg";
+  static const String chipClose = "assets/images/chipClose.svg";
+  static const String lock = "assets/images/lock.svg";
+  static const String cameraProfile = "assets/images/cameraProfile.svg";
+  static const String editProfilePhoto = "assets/images/editProfilePhoto.svg";
+  static const String politicalIcon = "assets/images/politicalIcon.svg";
+  static const String religionIcon = "assets/images/religionIcon.svg";
+  static const String businessIcon = "assets/images/businessIcon.svg";
+  static const String cupIcon = "assets/images/cupIcon.svg";
+  static const String healthIcon = "assets/images/healthIcon.svg";
+  static const String personalIcon = "assets/images/personalIcon.svg";
+  static const String tick = "assets/images/tick.svg";
+  static const String arrowForwardd = "assets/images/arrowForwardd.svg";
+  static const String premiumbadge = "assets/images/premiumbadge.svg";
+  static const String searchIconBanner = "assets/images/searchIconBanner.svg";
+  static const String filterIcon = "assets/images/filterIcon.svg";
+  static const String bookmarknotselected = "assets/images/bookmarknotselected.svg";
+  static const String bookmarkselected = "assets/images/bookmarkselected.svg";
+  static const String share = "assets/images/share.svg";
+  static const String uploadbanner = "assets/images/uploadbanner.svg";
+  static const String homebanner = "assets/images/homebanner.svg";
+  static const String request = "assets/images/request.svg";
+  static const String category = "assets/images/category.svg";
+  static const String profilebanner = "assets/images/profilebanner.svg";
+  static const String info = "assets/images/info.svg";
+  static const String usethistemplate = "assets/images/usethistemplate.svg";
+  static const String photoUpload = "assets/images/photoUpload.svg";
+  static const String uploadedImage = "assets/images/uploadedImage.svg";
+  static const String closeImage = "assets/images/closeImage.svg";
+  static const String add = "assets/images/add.svg";
+  static const String deleteCard = "assets/images/deleteCard.svg";
+  static const String eye = "assets/images/eye.svg";
+  static const String superurgent = "assets/images/superurgent.svg";
+  static const String urgent = "assets/images/urgent.svg";
+  static const String normal = "assets/images/normal.svg";
+  static const String maxImage = "assets/images/maxImage.svg";
+  static const String close = "assets/images/close.svg";
+  static const String couponImage = "assets/images/couponImage.svg";
+  static const String couponClose = "assets/images/couponClose.svg";
+  static const String editDetail = "assets/images/editDetail.svg";
+  static const String download = "assets/images/download.svg";
+  static const String cancellation = "assets/images/cancellation.svg";
+  static const String chatBanner = "assets/images/chatBanner.svg";
+  static const String callBanner = "assets/images/callBanner.svg";
+  static const String correction = "assets/images/correction.svg";
+  static const String dot = "assets/images/dot.svg";
+  static const String formFill = "assets/images/formFill.svg";
+  static const String forwardIcon = "assets/images/forwardIcon.svg";
+  static const String cameraBanner = "assets/images/cameraBanner.svg";
+  static const String gallery = "assets/images/gallery.svg";
+  static const String retake = "assets/images/retake.svg";
+  static const String date = "assets/images/date.svg";
+
+
+}

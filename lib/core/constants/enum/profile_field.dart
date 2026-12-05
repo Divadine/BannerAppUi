@@ -1,0 +1,1 @@
+enum ProfileField { name, alternate, email, state, city }

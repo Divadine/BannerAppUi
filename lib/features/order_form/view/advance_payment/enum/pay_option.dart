@@ -1,0 +1,1 @@
+enum PayOption { advance, full }
