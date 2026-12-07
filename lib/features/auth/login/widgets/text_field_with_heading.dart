@@ -9,6 +9,7 @@ Widget buildTextFieldWithHeading({
   required Widget fieldWidget,
   bool isRequired = false,
   String? errorText,
+  Color? errorTextColor,
   Widget? trailing,
 }) {
   return Column(
@@ -32,7 +33,7 @@ Widget buildTextFieldWithHeading({
         const SizedBox(height: 4),
         AppText(
           text: errorText,
-          color: AppColors.redBorder,
+          color: errorTextColor ?? AppColors.redBorder,
           fontSize: 12,
         ),
       ],

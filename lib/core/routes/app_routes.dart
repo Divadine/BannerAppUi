@@ -18,7 +18,8 @@ import 'package:banner_app/features/home_search/view/search_screen.dart';
 import 'package:banner_app/features/main/main_screen.dart';
 import 'package:banner_app/features/order_form/view/firstform/first_form_screen.dart';
 import 'package:banner_app/features/order_form/view/fourthform/fourth_form_screen.dart';
-import 'package:banner_app/features/order_form/view/order_detail/view/view_details_screen.dart';
+import 'package:banner_app/features/order_form/view/order_detail/designcorrection/view/design_correction_screen.dart';
+import 'package:banner_app/features/order_form/view/order_detail/order_details_home_screen/view/view_details_screen.dart';
 import 'package:banner_app/features/order_form/view/order_sucess/view/order_sucess_screen.dart';
 import 'package:banner_app/features/order_form/view/preview/preview_screen.dart';
 import 'package:banner_app/features/order_form/view/price_summary/view/price_summary_screen.dart';
@@ -26,6 +27,7 @@ import 'package:banner_app/features/order_form/view/secondform/second_form_scree
 import 'package:banner_app/features/order_form/view/thirdform/third_form_screen.dart';
 import 'package:banner_app/features/preference_choose/models/preference_model.dart';
 import 'package:banner_app/features/preference_choose/views/preference_screen.dart';
+import 'package:banner_app/features/profile/profile_home_screen/views/profile_home_screen.dart';
 import 'package:banner_app/features/request/model/request_modal.dart';
 import 'package:banner_app/features/request/view/request_screen.dart';
 import 'package:banner_app/features/upload/view/preview_screen_with_photo.dart';
@@ -33,6 +35,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/order_form/view/advance_payment/view/advance_payment_screen.dart';
+import '../../features/order_form/view/order_detail/correction_payment/correction_payment_success_screen.dart';
+import '../../features/order_form/view/order_detail/editdetails/view/edit_details_correction_screen.dart';
 
 class AppRoutes {
 
@@ -61,6 +65,10 @@ class AppRoutes {
   static const requestScreen = "/requestScreen";
   static const downloadsScreen = "/downloadsScreen";
   static const imageFilePreview = "/imageFilePreview";
+  static const profileHomeScreen = "/profileHomeScreen";
+  static const editDetailsCorrectionScreen = "/editDetailsCorrectionScreen";
+  static const designCorrectionScreen = "/designCorrectionScreen";
+  static const correctionPaymentScreen = "/correctionPaymentScreen";
 
  static final GoRouter  router =  GoRouter(
      navigatorKey: AppUtils.navigatorKey,
@@ -199,12 +207,12 @@ class AppRoutes {
          name: orderSuccessScreen,
          builder: (context, state) => OrderSuccessScreen(),
        ),
-
        GoRoute(
-           path: '/viewDetailsScreen',
-           name: viewDetailsScreen,
-           builder: (context, state) => ViewDetailsScreen(),
+         path: '/viewDetailsScreen',
+         name: viewDetailsScreen,
+         builder: (context, state) => ViewDetailsScreen(),
        ),
+
        GoRoute(
          path: '/previewUploadScreen',
          name: previewUploadScreen,
@@ -236,6 +244,28 @@ class AppRoutes {
            final args = state.extra as DownloadFile;
            return  ImagePreview(photo: args,);
          },
+       ),
+       GoRoute(
+         path: '/profileHomeScreen',
+         name: profileHomeScreen,
+         builder: (context, state) => ProfileHomeScreen()
+
+       ),
+
+       GoRoute(
+           path: '/editDetailsCorrectionScreen',
+           name: editDetailsCorrectionScreen,
+           builder: (context, state) => EditDetailsCorrectionScreen()
+       ),
+       GoRoute(
+           path: '/designCorrectionScreen',
+           name: designCorrectionScreen,
+           builder: (context, state) => DesignCorrectionScreen()
+       ),
+       GoRoute(
+           path: '/correctionPaymentScreen',
+           name: correctionPaymentScreen,
+           builder: (context, state) => CorrectionPaymentSuccessScreen()
        ),
 
      ]

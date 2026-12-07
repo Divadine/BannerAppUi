@@ -33,7 +33,7 @@ class _FourthFormScreenState extends ConsumerState<FourthFormScreen> {
     final notifier = ref.read(fourthFormProvider.notifier);
     final canProceed = entries.any((e) => e.isValid);
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.bg,
       appBar: CustomAppBar(
         title: 'Order',
         titleColor: AppColors.white,

@@ -73,6 +73,11 @@ class AssetImages {
   static const String gallery = "assets/images/gallery.svg";
   static const String retake = "assets/images/retake.svg";
   static const String date = "assets/images/date.svg";
+  static const String mycoupons = "assets/images/mycoupons.svg";
+  static const String mytickets = "assets/images/mytickets.svg";
+  static const String mydrafts = "assets/images/mydrafts.svg";
+  static const String savedbanner = "assets/images/savedbanner.svg";
+  static const String tickBanner = "assets/images/tickBanner.svg";
 
 
 }

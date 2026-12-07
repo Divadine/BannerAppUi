@@ -1,5 +1,5 @@
 import 'package:banner_app/core/themes/app_colors.dart';
-import 'package:banner_app/features/order_form/view/order_detail/model/order_step_model.dart';
+import 'package:banner_app/features/order_form/view/order_detail/order_details_home_screen/model/order_step_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 

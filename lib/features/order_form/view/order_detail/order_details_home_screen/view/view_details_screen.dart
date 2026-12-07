@@ -6,12 +6,11 @@ import 'package:banner_app/core/shared_widgets/app_text.dart';
 import 'package:banner_app/core/themes/app_colors.dart';
 import 'package:banner_app/core/utils/app_ui_helper.dart';
 import 'package:banner_app/features/order_form/view/firstform/first_form_provider.dart';
-import 'package:banner_app/features/order_form/view/order_detail/model/iocn_actions.dart';
-
-import 'package:banner_app/features/order_form/view/order_detail/widgets/card_widget.dart';
-import 'package:banner_app/features/order_form/view/order_detail/widgets/icon_widget.dart';
-import 'package:banner_app/features/order_form/view/order_detail/widgets/order_info_section.dart';
-import 'package:banner_app/features/order_form/view/order_detail/widgets/step_card.dart';
+import 'package:banner_app/features/order_form/view/order_detail/order_details_home_screen/model/iocn_actions.dart';
+import 'package:banner_app/features/order_form/view/order_detail/order_details_home_screen/widgets/card_widget.dart';
+import 'package:banner_app/features/order_form/view/order_detail/order_details_home_screen/widgets/icon_widget.dart';
+import 'package:banner_app/features/order_form/view/order_detail/order_details_home_screen/widgets/order_info_section.dart';
+import 'package:banner_app/features/order_form/view/order_detail/order_details_home_screen/widgets/step_card.dart';
 import 'package:banner_app/features/order_form/view/secondform/second_form_provider.dart';
 import 'package:banner_app/features/upload/view/custom_phot_notifier.dart';
 import 'package:flutter/cupertino.dart';
@@ -19,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ViewDetailsScreen  extends ConsumerStatefulWidget{
+
   const ViewDetailsScreen({super.key});
 
 
@@ -30,12 +30,35 @@ class ViewDetailsScreen  extends ConsumerStatefulWidget{
 class _ViewDetailsScreenState extends ConsumerState<ViewDetailsScreen> {
 
   List<OrderAction> actions = [
-    OrderAction(label: 'Edit Details', icon: AssetImages.editDetail, onTap: (){},showDot: true),
-    OrderAction(label: 'Downloads', icon: AssetImages.download, onTap: (){},showDot: true),
+    OrderAction(
+        label: 'Edit Details',
+        icon: AssetImages.editDetail,
+        onTap: (){
+          AppRoutes.pushNamed(AppRoutes.editDetailsCorrectionScreen);
+        },
+        showDot: true
+    ),
+    OrderAction(
+        label: 'Downloads',
+        icon: AssetImages.download,
+        onTap: (){
+          // AppRoutes.pushNamed(AppRoutes.downloadsScreen);
+
+        },
+        showDot: true
+    ),
+
     OrderAction(label: 'Cancellation', icon: AssetImages.cancellation, onTap: (){},showDot: true),
     OrderAction(label: 'Message', icon: AssetImages.chatBanner, onTap: (){},showDot: true),
     OrderAction(label: 'Call us', icon: AssetImages.callBanner, onTap: (){},showDot: true),
-    OrderAction(label: 'Correction', icon: AssetImages.correction, onTap: (){},showDot: true),
+    OrderAction(
+        label: 'Correction',
+        icon: AssetImages.correction,
+        onTap: (){
+          AppRoutes.pushNamed(AppRoutes.designCorrectionScreen);
+        },
+        showDot: true
+    ),
 
 
   ];
@@ -62,6 +85,7 @@ class _ViewDetailsScreenState extends ConsumerState<ViewDetailsScreen> {
 
       body: SingleChildScrollView(
         child: Column(
+          crossAxisAlignment: .start,
           children: [
             CardWidget(
               imageUrl: banner?.imageUrl ?? '',
@@ -90,14 +114,18 @@ class _ViewDetailsScreenState extends ConsumerState<ViewDetailsScreen> {
                     itemBuilder: (_,e){
                       final a = actions[e];
                       return IconWidget(
-                        icon: a.icon, onTap: a.onTap, label: a.label,showDot: a.showDot,);
+                        icon: a.icon,
+                        onTap: a.onTap,
+                        label: a.label,
+                        showDot: a.showDot,
+                      );
                     },
                 ).pad(),
 
 
             OrderProgressCard(currentStep: 3,).pad(),
 
-            AppText(text: 'Order Information',fontSize: 16,fontWeight: FontWeight.w600,),
+            AppText(text: 'Order Information',fontSize: 16,fontWeight: FontWeight.w600,).padLeft(12),
 
             OrderInfoSection(),
 

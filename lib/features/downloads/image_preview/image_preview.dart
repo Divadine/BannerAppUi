@@ -9,6 +9,7 @@ import 'package:banner_app/core/themes/app_colors.dart';
 import 'package:banner_app/core/utils/app_ui_helper.dart';
 import 'package:banner_app/features/downloads/model/download_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class ImagePreview extends StatefulWidget {
   final DownloadFile? photo;
@@ -19,6 +20,22 @@ class ImagePreview extends StatefulWidget {
 }
 
 class _ImagePreviewState extends State<ImagePreview> {
+
+  static const _channel = MethodChannel('screen_secure');
+
+
+  Future<void> _enableScreenshotProtection() async {
+    try {
+      await _channel.invokeMethod('on');
+    } catch (_) {}
+  }
+
+  Future<void> _disableScreenshotProtection() async {
+    try {
+      await _channel.invokeMethod('off');
+    } catch (_) {}
+  }
+
   static const double _minScale = 1.0;
   static const double _maxScale = 4.0;
   static const double _step = 0.5;
@@ -31,22 +48,29 @@ class _ImagePreviewState extends State<ImagePreview> {
   void initState() {
     super.initState();
     _controller.addListener(() => setState(() {}));
+    _enableScreenshotProtection();
   }
 
   @override
   void dispose() {
+    _disableScreenshotProtection();
     _controller.dispose();
     super.dispose();
   }
 
   void _setScale(double target) {
     final newScale = target.clamp(_minScale, _maxScale);
-    _controller.value = Matrix4.identity()..scale(newScale);
+    _controller.value = Matrix4.identity()
+      ..scale(newScale);
   }
 
   void _zoomIn() => _setScale(_scale + _step);
+
   void _zoomOut() => _setScale(_scale - _step);
+
   void _fit() => _controller.value = Matrix4.identity();
+
+
   @override
   Widget build(BuildContext context) {
     final canZoomOut = _scale > _minScale + 0.01;
@@ -65,7 +89,7 @@ class _ImagePreviewState extends State<ImagePreview> {
           colors: [AppColors.loginGr1, AppColors.loginGr2],
         ),
       ),
-      
+
       body: Column(
         children: [
           SizedBox(height: 20,),
@@ -77,8 +101,8 @@ class _ImagePreviewState extends State<ImagePreview> {
                   minScale: _minScale,
                   maxScale: _maxScale,
                   child: AppCachedNetworkImage(
-                    imageUrl:widget.photo!.url,
-                    fit: BoxFit.cover, ),
+                    imageUrl: widget.photo!.url,
+                    fit: BoxFit.cover,),
                 )
             ).pad(30),
           ),
@@ -102,7 +126,8 @@ class _ImagePreviewState extends State<ImagePreview> {
                       children: [
                         _ctrlBtn(Icons.zoom_out, canZoomOut ? _zoomOut : null),
                         _divider(),
-                        _ctrlBtn(Icons.fit_screen_outlined, isFit ? null : _fit),
+                        _ctrlBtn(
+                            Icons.fit_screen_outlined, isFit ? null : _fit),
                         _divider(),
                         _ctrlBtn(Icons.zoom_in, canZoomIn ? _zoomIn : null),
                       ],
@@ -122,15 +147,16 @@ class _ImagePreviewState extends State<ImagePreview> {
       ),
     );
   }
-}
-Widget _ctrlBtn(IconData icon, VoidCallback? onTap) {
-  return IconButton(
-    onPressed: onTap,
-    icon: Icon(icon, size: 22),
-    color: AppColors.black,
-    disabledColor: AppColors.greyText,
-  );
-}
 
-Widget _divider() =>Container(width: 1, height: 24, color: AppColors.textFieldBorder);
+  Widget _ctrlBtn(IconData icon, VoidCallback? onTap) {
+    return IconButton(
+      onPressed: onTap,
+      icon: Icon(icon, size: 22),
+      color: AppColors.black,
+      disabledColor: AppColors.greyText,
+    );
+  }
 
+  Widget _divider() =>
+      Container(width: 1, height: 24, color: AppColors.textFieldBorder);
+}

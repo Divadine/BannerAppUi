@@ -4,7 +4,6 @@ import 'package:banner_app/core/shared_widgets/app_icon_widget.dart';
 import 'package:banner_app/core/shared_widgets/app_text.dart';
 import 'package:banner_app/core/themes/app_colors.dart';
 import 'package:banner_app/core/utils/app_ui_helper.dart';
-import 'package:banner_app/features/order_form/view/order_detail/widgets/icon_widget.dart';
 import 'package:flutter/cupertino.dart';
 
 class FillFormWidget extends StatelessWidget {

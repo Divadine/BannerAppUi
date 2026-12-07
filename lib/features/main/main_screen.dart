@@ -1,6 +1,7 @@
 import 'package:banner_app/core/themes/app_colors.dart';
 import 'package:banner_app/features/category/category_preference/view/cat_pref_screen.dart';
 import 'package:banner_app/features/home/views/home_screen.dart';
+import 'package:banner_app/features/profile/profile_home_screen/views/profile_home_screen.dart';
 import 'package:banner_app/features/request/view/request_screen.dart';
 import 'package:banner_app/features/upload/view/upload_module_screen.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +18,7 @@ class MainScreen extends ConsumerWidget {
     CatPrefScreen(),
     UploadModuleScreen(),
      RequestScreen(),
-    // ProfileScreen(),
+    ProfileHomeScreen(),
   ];
 
   @override
