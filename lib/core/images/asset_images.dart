@@ -93,6 +93,8 @@ class AssetImages {
   static const String greyStar = "assets/images/greyStar.svg";
   static const String yellowStar = "assets/images/yellowStar.svg";
   static const String logoutImage = "assets/images/logoutImage.svg";
+  static const String danger = "assets/images/danger.svg";
+  static const String deleteDialog = "assets/images/deleteDialog.svg";
 
 
 }

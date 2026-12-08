@@ -386,7 +386,9 @@ class _ProfileHomeScreenState extends ConsumerState<ProfileHomeScreen> {
                     icon: AssetImages.deleteBanner,
                     title: 'Delete Account',
                     textColor: AppColors.redBorder,
-                    onTap: () {  },
+                    onTap: () {
+                      AppRoutes.pushNamed(AppRoutes.deleteAccountScreen);
+                    },
                     borderColor: Colors.transparent,
                   ),
 

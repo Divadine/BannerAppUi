@@ -34,6 +34,7 @@ class GeneralCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
+      behavior: HitTestBehavior.opaque,
       child: Container(
         height:  50,
         decoration: BoxDecoration(

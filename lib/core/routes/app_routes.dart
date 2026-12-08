@@ -29,6 +29,7 @@ import 'package:banner_app/features/order_form/view/secondform/second_form_scree
 import 'package:banner_app/features/order_form/view/thirdform/third_form_screen.dart';
 import 'package:banner_app/features/preference_choose/models/preference_model.dart';
 import 'package:banner_app/features/preference_choose/views/preference_screen.dart';
+import 'package:banner_app/features/profile/delete_account/delete_account_screen.dart';
 import 'package:banner_app/features/profile/profile_home_screen/views/profile_home_screen.dart';
 import 'package:banner_app/features/request/model/request_modal.dart';
 import 'package:banner_app/features/request/view/request_screen.dart';
@@ -73,6 +74,9 @@ class AppRoutes {
   static const correctionPaymentScreen = "/correctionPaymentScreen";
   static const cancellationByUserScreen = "/cancellationByUserScreen";
   static const webViewScreen = "/webViewScreen";
+  static const deleteAccountScreen = "/deleteAccountScreen";
+
+
 
  static final GoRouter  router =  GoRouter(
      navigatorKey: AppUtils.navigatorKey,
@@ -283,6 +287,12 @@ class AppRoutes {
            final model = state.extra as WebViewModel;
            return WebViewScreen(model: model);
          },
+       ),
+
+       GoRoute(
+           path: '/deleteAccountScreen',
+           name: deleteAccountScreen,
+           builder: (context, state) => DeleteAccountScreen()
        ),
 
      ]

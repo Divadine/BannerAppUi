@@ -64,13 +64,11 @@ class _RateUsDialogState extends ConsumerState<RateUsDialog> {
           ...reasons.map((e) {
             return RadioListTile<String>(
               visualDensity: VisualDensity(vertical: -3,horizontal: -4),
-      
               contentPadding: EdgeInsets.zero,
               groupValue: a.reason,
               value: e,
               activeColor: AppColors.button,
               title: AppText(text: e,fontSize: 14,fontWeight: FontWeight.w500),
-      
               onChanged: (v) => notifier.reason(v),
             );
           }),
