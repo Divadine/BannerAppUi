@@ -6,10 +6,10 @@ import 'package:banner_app/features/order_form/view/order_detail/order_details_h
 import 'package:flutter/cupertino.dart';
 
 class OrderProgressCard extends StatelessWidget {
-  final int currentStep; // 1 to 4. 2 na Ordered done, Designing current
+  final int currentStep;
   const OrderProgressCard({super.key, required this.currentStep});
 
-  StepStatus _status(int index) {
+  StepStatus status(int index) {
     final step = index + 1;
     if (step < currentStep) return StepStatus.done;
     if (step == currentStep) return StepStatus.current;
@@ -38,10 +38,11 @@ class OrderProgressCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
+
           for (var i = 0; i < orderSteps.length; i++)
             StepRow(
               step: orderSteps[i],
-              status: _status(i),
+              status: status(i),
               isLast: i == orderSteps.length - 1,
             ),
         ],

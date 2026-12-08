@@ -11,6 +11,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool centerTitle;
   final String? leadingSvg;
   final VoidCallback? onLeadingTap;
+  final String? trailingSvg;
+  final VoidCallback? onTrailingTap;
   final List<Widget>? actions;
   final Color backgroundColor;
   final Color titleColor;
@@ -26,6 +28,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.centerTitle = false,
     this.leadingSvg,
     this.onLeadingTap,
+    this.trailingSvg,
+    this.onTrailingTap,
     this.actions,
     this.backgroundColor = Colors.white,
     this.titleColor = Colors.black,

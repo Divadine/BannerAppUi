@@ -78,6 +78,21 @@ class AssetImages {
   static const String mydrafts = "assets/images/mydrafts.svg";
   static const String savedbanner = "assets/images/savedbanner.svg";
   static const String tickBanner = "assets/images/tickBanner.svg";
+  static const String ticketsBanner = "assets/images/ticketsBanner.svg";
+  static const String timer = "assets/images/timer.svg";
+  static const String notificationBanner = "assets/images/notificationBanner.svg";
+  static const String aboutApp = "assets/images/aboutApp.svg";
+  static const String privacyPolicyBanner = "assets/images/privacyPolicyBanner.svg";
+  static const String myPreference = "assets/images/myPreference.svg";
+  static const String terms = "assets/images/terms.svg";
+  static const String helpSupport = "assets/images/helpSupport.svg";
+  static const String shareBanner = "assets/images/shareBanner.svg";
+  static const String rateusBanner = "assets/images/rateusBanner.svg";
+  static const String logoutBanner = "assets/images/logoutBanner.svg";
+  static const String deleteBanner = "assets/images/deleteBanner.svg";
+  static const String greyStar = "assets/images/greyStar.svg";
+  static const String yellowStar = "assets/images/yellowStar.svg";
+  static const String logoutImage = "assets/images/logoutImage.svg";
 
 
 }

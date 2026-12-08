@@ -75,6 +75,7 @@ class CardWidget extends StatelessWidget {
           AppText(text: subTitle ?? '',fontWeight: FontWeight.w400,fontSize: 12),
 
 
+          if(progress != null)
           LinearProgressIndicator(
             borderRadius: BorderRadiusGeometry.circular(15),
             value: progress,

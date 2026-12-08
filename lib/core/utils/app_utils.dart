@@ -1,4 +1,5 @@
 
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:intl/intl.dart';
 
@@ -12,13 +13,13 @@ class AppUtils {
   static const double kFieldHeight = 48;
 
 
-  // static Future<bool> checkConnectivity() async {
-  //   final value = await Connectivity().checkConnectivity();
-  //   if (value.contains(ConnectivityResult.none)) {
-  //     return false;
-  //   }
-  //   return true;
-  // }
+  static Future<bool> checkConnectivity() async {
+    final value = await Connectivity().checkConnectivity();
+    if (value.contains(ConnectivityResult.none)) {
+      return false;
+    }
+    return true;
+  }
 
   static String formatHandoverDate(String? rawDate) {
     if (rawDate == null || rawDate.trim().isEmpty) return '';

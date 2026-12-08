@@ -1,5 +1,6 @@
 
 import 'package:banner_app/core/constants/enum/verification_type.dart';
+import 'package:banner_app/core/services/web_view.dart';
 import 'package:banner_app/core/utils/app_utils.dart';
 import 'package:banner_app/features/auth/login/view/login_screen.dart';
 import 'package:banner_app/features/auth/onboarding/screens/on_boarding.dart';
@@ -18,6 +19,7 @@ import 'package:banner_app/features/home_search/view/search_screen.dart';
 import 'package:banner_app/features/main/main_screen.dart';
 import 'package:banner_app/features/order_form/view/firstform/first_form_screen.dart';
 import 'package:banner_app/features/order_form/view/fourthform/fourth_form_screen.dart';
+import 'package:banner_app/features/order_form/view/order_cancellation/view/cancellation_by_user_screen.dart';
 import 'package:banner_app/features/order_form/view/order_detail/designcorrection/view/design_correction_screen.dart';
 import 'package:banner_app/features/order_form/view/order_detail/order_details_home_screen/view/view_details_screen.dart';
 import 'package:banner_app/features/order_form/view/order_sucess/view/order_sucess_screen.dart';
@@ -69,6 +71,8 @@ class AppRoutes {
   static const editDetailsCorrectionScreen = "/editDetailsCorrectionScreen";
   static const designCorrectionScreen = "/designCorrectionScreen";
   static const correctionPaymentScreen = "/correctionPaymentScreen";
+  static const cancellationByUserScreen = "/cancellationByUserScreen";
+  static const webViewScreen = "/webViewScreen";
 
  static final GoRouter  router =  GoRouter(
      navigatorKey: AppUtils.navigatorKey,
@@ -266,6 +270,19 @@ class AppRoutes {
            path: '/correctionPaymentScreen',
            name: correctionPaymentScreen,
            builder: (context, state) => CorrectionPaymentSuccessScreen()
+       ),
+       GoRoute(
+           path: '/cancellationByUserScreen',
+           name: cancellationByUserScreen,
+           builder: (context, state) => CancellationByUserScreen()
+       ),
+       GoRoute(
+         path: '/webViewScreen',
+         name: webViewScreen,
+         builder: (context, state) {
+           final model = state.extra as WebViewModel;
+           return WebViewScreen(model: model);
+         },
        ),
 
      ]

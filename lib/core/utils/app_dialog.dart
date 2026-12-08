@@ -1,9 +1,12 @@
 import 'package:banner_app/core/images/asset_images.dart';
+import 'package:banner_app/core/routes/app_routes.dart';
+import 'package:banner_app/core/shared_widgets/app_button.dart';
 import 'package:banner_app/core/shared_widgets/app_icon_widget.dart';
 import 'package:banner_app/core/shared_widgets/app_text.dart';
 import 'package:banner_app/core/themes/app_colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class AppDialogue {
   static Future<bool> showPopup({
@@ -116,5 +119,56 @@ class AppSnackBar {
           ),
         ),
       );
+  }
+}
+
+
+class Logout extends ConsumerStatefulWidget {
+
+  const Logout({super.key});
+
+  @override
+  ConsumerState<Logout> createState() => _LogoutState();
+
+}
+
+class _LogoutState extends ConsumerState<Logout> {
+
+  @override
+  Widget build(BuildContext context){
+    return Column(
+      spacing: 15,
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        AppIconWidget(assetPath: AssetImages.logoutImage),
+        AppText(
+            text: 'Are you sure you want to log out of your account?',textAlign: TextAlign.center,
+          fontWeight: FontWeight.w400,fontSize: 14,
+        ),
+
+        AppButton(
+            title: 'Yes,Logout',
+            onTap: (){
+              AppRoutes.pop();
+            },
+          bgColor: AppColors.redBorder,
+          radius: BorderRadius.circular(12),
+
+        ),
+
+        AppButton(
+          title: 'Cancel',
+          textColor: AppColors.black,
+          onTap: (){
+            AppRoutes.pop();
+          },
+          bgColor: Colors.transparent,
+          radius: BorderRadius.circular(12),
+          border: Border.all(color: AppColors.black,width: 1),
+
+        ),
+      ],
+    );
   }
 }

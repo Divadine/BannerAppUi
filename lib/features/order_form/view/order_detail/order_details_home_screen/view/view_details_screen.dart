@@ -2,6 +2,7 @@ import 'package:banner_app/core/images/asset_images.dart';
 import 'package:banner_app/core/routes/app_routes.dart';
 import 'package:banner_app/core/shared_widgets/app_bar.dart';
 import 'package:banner_app/core/shared_widgets/app_button.dart';
+import 'package:banner_app/core/shared_widgets/app_icon_widget.dart';
 import 'package:banner_app/core/shared_widgets/app_text.dart';
 import 'package:banner_app/core/themes/app_colors.dart';
 import 'package:banner_app/core/utils/app_ui_helper.dart';
@@ -29,6 +30,10 @@ class ViewDetailsScreen  extends ConsumerStatefulWidget{
 
 class _ViewDetailsScreenState extends ConsumerState<ViewDetailsScreen> {
 
+  final bool cancellationByUser =false;
+  final bool cancellationByAdmin = true;
+  final bool isRefundSuccess = true;
+
   List<OrderAction> actions = [
     OrderAction(
         label: 'Edit Details',
@@ -48,7 +53,13 @@ class _ViewDetailsScreenState extends ConsumerState<ViewDetailsScreen> {
         showDot: true
     ),
 
-    OrderAction(label: 'Cancellation', icon: AssetImages.cancellation, onTap: (){},showDot: true),
+    OrderAction(
+        label: 'Cancellation',
+        icon: AssetImages.cancellation,
+        onTap: (){
+          AppRoutes.pushNamed(AppRoutes.cancellationByUserScreen);
+        },
+        showDot: true),
     OrderAction(label: 'Message', icon: AssetImages.chatBanner, onTap: (){},showDot: true),
     OrderAction(label: 'Call us', icon: AssetImages.callBanner, onTap: (){},showDot: true),
     OrderAction(
@@ -70,17 +81,26 @@ class _ViewDetailsScreenState extends ConsumerState<ViewDetailsScreen> {
     final photo = ref.watch(customPhotoProvider);
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.bg,
       appBar: CustomAppBar(
         title: 'Order Detail',
         titleColor: AppColors.white,
         leadingSvg: AssetImages.backButton,
         onLeadingTap:() => AppRoutes.pop(),
+        
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [AppColors.loginGr1, AppColors.loginGr2],
         ),
+        actions: [
+          GestureDetector(
+            onTap: (){},
+              child: AppIconWidget(
+                assetPath: AssetImages.ticketsBanner,
+              )
+          ).padRight(20)
+        ],
       ),
 
       body: SingleChildScrollView(
@@ -100,7 +120,8 @@ class _ViewDetailsScreenState extends ConsumerState<ViewDetailsScreen> {
             
             
 
-        
+
+               if(!cancellationByUser)
                GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
@@ -124,6 +145,203 @@ class _ViewDetailsScreenState extends ConsumerState<ViewDetailsScreen> {
 
 
             OrderProgressCard(currentStep: 3,).pad(),
+
+            if(cancellationByUser)
+              AppText(text: 'Cancellation Information',fontSize: 16,fontWeight: FontWeight.w600,).padLeft(12),
+            if(cancellationByUser)
+            Container(
+              decoration: BoxDecoration(
+                border: Border.all(color: AppColors.textFieldBorder,width: 1.5),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Column(
+                spacing: 10,
+                children: [
+                  Row(
+                    mainAxisAlignment: .spaceBetween,
+                    children: [
+                      AppText(text: 'Cancellation Id',fontSize: 16,fontWeight: FontWeight.w400,color: AppColors.greyText,),
+                      AppText(text: 'CAT-001',fontSize: 12,fontWeight: FontWeight.w400,color: AppColors.black,),
+                    ],
+                  ),
+                  Row(
+                    mainAxisAlignment: .spaceBetween,
+                    children: [
+                      AppText(text: 'Reason',fontSize: 16,fontWeight: FontWeight.w400,color: AppColors.greyText,),
+                      AppText(text: 'Other',fontSize: 12,fontWeight: FontWeight.w400,color: AppColors.black,),
+                    ],
+                  ),
+                  Row(
+                    mainAxisAlignment: .spaceBetween,
+                    children: [
+                      AppText(text: 'Description',fontSize: 16,fontWeight: FontWeight.w400,color: AppColors.greyText,),
+                      AppText(text: 'I selected wrong category',fontSize: 12,fontWeight: FontWeight.w400,color: AppColors.black,),
+                    ],
+                  ),
+                ],
+              ).pad(),
+
+            ).pad(),
+
+            if(cancellationByAdmin)
+              AppText(text: 'Cancellation Details',fontSize: 16,fontWeight: FontWeight.w600,).padLeft(12),
+
+            if(cancellationByAdmin)
+              Container(
+                decoration: BoxDecoration(
+                  color: AppColors.white,
+                  border: Border.all(color: AppColors.textFieldBorder,width: 1.5),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Column(
+                  spacing: 10,
+                  children: [
+                    Row(
+                      spacing: 8,
+                      children: [
+                        AppIconWidget(assetPath: AssetImages.timer),
+                        AppText(
+                          text: 'Why was my order cancelled?',fontSize: 14,fontWeight: FontWeight.w500,
+                        ),
+                      ],
+                    ),
+                    AppText(
+                      text: 'The design team is unable to proceed with your order due to operational reasons. ',
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.greyText
+                    ),
+                  ],
+                ).pad(),
+              ).pad(),
+
+            if(cancellationByAdmin)
+              AppText(text: 'Refund Summary',fontSize: 16,fontWeight: FontWeight.w600,).padLeft(12),
+
+            if(cancellationByAdmin)
+              Container(
+                decoration: BoxDecoration(
+                  color: AppColors.white,
+                  border: Border.all(color: AppColors.textFieldBorder,width: 1.5),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Column(
+                  spacing: 10,
+                  children: [
+                    Row(
+                      mainAxisAlignment: .spaceBetween,
+                      children: [
+                        AppText(text: 'Advance Paid',fontSize: 16,fontWeight: FontWeight.w400,color: AppColors.greyText,),
+                        AppText(text: '₹ 1000',fontSize: 15,fontWeight: FontWeight.w500,color: AppColors.black,),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: .spaceBetween,
+                      children: [
+                        AppText(text: 'Cancellation Charge (40%)',fontSize: 16,fontWeight: FontWeight.w400,color: AppColors.greyText,),
+                        AppText(text: '− ₹400',fontSize: 12,fontWeight: FontWeight.w400,color: AppColors.black,),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: .spaceBetween,
+                      children: [
+                        AppText(text: 'Refund Amount',fontSize: 16,fontWeight: FontWeight.w400,color: AppColors.greyText,),
+                        AppText(text: '− ₹600',fontSize: 12,fontWeight: FontWeight.w400,color: AppColors.greenColor,),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: .spaceBetween,
+                      children: [
+                        AppText(text: 'Refund Status',fontSize: 16,fontWeight: FontWeight.w400,color: AppColors.greyText,),
+                        AppText(text: isRefundSuccess ? 'Refunded' : 'Awaiting Approval',fontSize: 12,fontWeight: FontWeight.w400,color: isRefundSuccess ? AppColors.greenColor : Colors.deepOrange,),
+                      ],
+                    ),
+
+
+                    if(!isRefundSuccess)
+                    Row(
+                      spacing: 8,
+                      children: [
+                        AppIconWidget(assetPath: AssetImages.timer),
+                        AppText(
+                          text: 'When will I receive my refund?',fontSize: 14,fontWeight: FontWeight.w500,
+                        ),
+                      ],
+                    ),
+                    Row(
+                      spacing: 8,
+                      children: [
+                        AppIconWidget(assetPath: AssetImages.tickBanner),
+                        AppText(
+                          text: 'Refund Successfully Completed',fontSize: 14,fontWeight: FontWeight.w500,
+                        ),
+                      ],
+                    ),
+
+
+
+                    AppText(
+                        text:isRefundSuccess ? 'Your refund has been successfully credited to your original payment method.' :
+                        'Your refund will be processed within 5–7 business days after approval and credited to your original payment method.',
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.greyText
+                    ),
+
+                  ],
+                ).pad(),
+              ).pad(),
+
+            if(cancellationByUser)
+              AppText(text: 'Refund Information',fontSize: 16,fontWeight: FontWeight.w600,).padLeft(12),
+
+            if(cancellationByUser)
+              Container(
+                decoration: BoxDecoration(
+                  border: Border.all(color: AppColors.textFieldBorder,width: 1.5),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Column(
+                  spacing: 10,
+                  children: [
+                    Row(
+                      mainAxisAlignment: .spaceBetween,
+                      children: [
+                        AppText(text: 'Refund Amount',fontSize: 16,fontWeight: FontWeight.w400,color: AppColors.greyText,),
+                        AppText(text: '₹ 1000',fontSize: 15,fontWeight: FontWeight.w500,color: AppColors.black,),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: .spaceBetween,
+                      children: [
+                        AppText(text: 'Refund Status',fontSize: 16,fontWeight: FontWeight.w400,color: AppColors.greyText,),
+                        AppText(text: 'Awaiting Approval',fontSize: 12,fontWeight: FontWeight.w400,color: AppColors.black,),
+                      ],
+                    ),
+
+                    Row(
+                      spacing: 8,
+                      children: [
+                        AppIconWidget(assetPath: AssetImages.timer),
+                        AppText(
+                          text: 'When will I receive my refund?',fontSize: 14,fontWeight: FontWeight.w500,
+                        ),
+                      ],
+                    ),
+
+                    AppText(
+                        text: 'Your refund will be processed within 5–7 business days after approval and credited to your original payment method.',
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                        color: AppColors.greyText
+                    )
+                  ],
+                ).pad(),
+              ).pad(),
+
+
+
+
 
             AppText(text: 'Order Information',fontSize: 16,fontWeight: FontWeight.w600,).padLeft(12),
 
