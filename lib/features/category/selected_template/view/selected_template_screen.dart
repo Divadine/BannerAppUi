@@ -7,6 +7,7 @@ import 'package:banner_app/core/shared_widgets/app_icon_widget.dart';
 import 'package:banner_app/core/shared_widgets/app_text.dart';
 import 'package:banner_app/core/themes/app_colors.dart';
 import 'package:banner_app/features/category/category_preference/data/pref_data.dart';
+import 'package:banner_app/features/home/datas/home_data.dart';
 import 'package:banner_app/features/home/models/banner_model.dart';
 import 'package:banner_app/features/home/widgets/banner_item_card.dart';
 import 'package:banner_app/features/preference_choose/datas/preference_datas.dart';
@@ -24,10 +25,9 @@ class SelectedTemplateScreen extends ConsumerStatefulWidget {
 class _SelectedTemplateScreenState extends ConsumerState<SelectedTemplateScreen> {
   bool saved = false;
 
+
   String? get categoryLabel {
     final match = PreferenceData.data.where((e) => e.id == widget.banner.categoryId).toList();
-
-
     return match.isNotEmpty ? match.first.label : widget.banner.categoryId;
   }
 
@@ -35,13 +35,11 @@ class _SelectedTemplateScreenState extends ConsumerState<SelectedTemplateScreen>
   Widget build(BuildContext context) {
     final banner = widget.banner;
 
-    final related = CategoryBannerData.all.where((b) =>b.categoryId == banner.categoryId && b.subCategory == banner.subCategory && b.id != banner.id).toList();
-
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.bg,
       appBar: CustomAppBar(
-        title: banner.subCategory ?? '',
+        title: banner.title ,
         titleColor: AppColors.white,
         leadingSvg: AssetImages.backButton,
         onLeadingTap: () => AppRoutes.pop(),
@@ -98,23 +96,29 @@ class _SelectedTemplateScreenState extends ConsumerState<SelectedTemplateScreen>
                     ],
                   ),
                   const SizedBox(height: 12),
-                  Text(
-                    banner.title,
-                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-                  ),
+                  AppText(text: 'off ${ banner.offer?.toStringAsFixed(0)}%', fontSize: 14, fontWeight: FontWeight.w600,color: AppColors.greenColor, ),
+                  AppText(text: banner.title, fontSize: 14, fontWeight: FontWeight.w600 ),
                   const SizedBox(height: 4),
-                  Text(
-                    categoryLabel ?? '',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.primaryButton,
-                    ),
+                  AppText(
+                    text: banner.title,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.greyText,
+
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    '₹ ${banner.price}',
-                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                  //const SizedBox(height: 6),
+                  Row(
+                    spacing: 8,
+                    children: [
+                      AppText(
+                        text : '₹ ${banner.price}',
+                        fontSize: 15, fontWeight: FontWeight.w700
+                      ),
+                      AppText(
+                        text : '₹ ${banner.price}',
+                        fontSize: 15, fontWeight: FontWeight.w400,textDecoration: TextDecoration.lineThrough,color: AppColors.greyText ,
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -123,50 +127,39 @@ class _SelectedTemplateScreenState extends ConsumerState<SelectedTemplateScreen>
             const SizedBox(height: 20),
 
             AppButton(title: 'Use this Template', onTap: (){},bgColor: AppColors.primaryButton,prefixIcon:AssetImages.usethistemplate),
-
-
-            Center(
-              child: TextButton(
-                onPressed: () {
+            const SizedBox(height: 10),
+            AppButton(
+                title: 'Skip to Order',
+                onTap: (){
                   AppRoutes.pushNamed(AppRoutes.firstFormScreen,arguments: banner);
-
                 },
-                child: AppText(
-                  text: 'Skip to Order',
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.primaryButton,
-
-                ),
-              ),
+                bgColor: Colors.transparent,
+              textColor: AppColors.religionColor,
             ),
+            const SizedBox(height: 12),
+             AppText(
+              text: 'Related Poster',
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              height: 200,
+              child: ListView.separated(
+                itemCount: HomeData.popular.length,
+                  scrollDirection: Axis.horizontal,
+                  itemBuilder: (context,index){
+                    return BannerItemCard(
+                      item: HomeData.popular[index],
+                      onTap: () {  },
+                    );
+                  },
+                separatorBuilder: (BuildContext context, int index) {
+                  return SizedBox(width: 12,);
+              },
+              ),
+            )
 
-            if (related.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              const AppText(
-                text: 'Related Poster',
-                fontSize: 16, fontWeight: FontWeight.w600,
-              ),
-              const SizedBox(height: 12),
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: related.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 14,
-                  mainAxisSpacing: 14,
-                  childAspectRatio: 0.78,
-                ),
-                itemBuilder: (context, i) => BannerItemCard(
-                  item: related[i],
-                  onTap: () => AppRoutes.replaceNamed(
-                    AppRoutes.selectedTemplateScreen,
-                    arguments: related[i],
-                  ),
-                ),
-              ),
-            ],
           ],
         ),
       ),

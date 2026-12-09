@@ -15,29 +15,32 @@ class MyActivitiesWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.textFieldBorder, width: 1.5),
-      ),
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: AppColors.textFieldBorder, width: 1.5),
+        ),
 
-      child: Row(
-        spacing: 10,
-        children: [
-          AppIconWidget(assetPath: icon),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: .start,
-              children: [
-                AppText(text: title, fontWeight: FontWeight.w500, fontSize: 14),
-                AppText(text: subtitle,fontWeight: FontWeight.w400,fontSize: 12,)
-              ],
+        child: Row(
+          spacing: 10,
+          children: [
+            AppIconWidget(assetPath: icon),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: .start,
+                children: [
+                  AppText(text: title, fontWeight: FontWeight.w500, fontSize: 14),
+                  AppText(text: subtitle,fontWeight: FontWeight.w400,fontSize: 12,)
+                ],
+              ),
             ),
-          ),
-          AppIconWidget(assetPath: trailingIcon).padRight()
-        ],
+            AppIconWidget(assetPath: trailingIcon).padRight()
+          ],
+        ).pad(),
       ).pad(),
-    ).pad();
+    );
   }
 }

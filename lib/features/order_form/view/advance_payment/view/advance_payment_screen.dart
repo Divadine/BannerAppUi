@@ -126,38 +126,39 @@ class AdvancePaymentScreen  extends ConsumerWidget{
                 ]
             ),
             SizedBox(height: 20,),
-            AppButton(
-                title: 'Proceed to pay',
-                onTap: (){
 
-                  final banner = ref.read(selectedBannerProvider);
-                  final second = ref.read(secondFormProvider);
-                  final total = ref.read(priceSummaryProvider).total;
-                  final option = ref.read(paymentOptionProvider);
-                  final paid = option == PayOption.advance ? (total / 2).round() : total;
-
-                  ref.read(orderResultProvider.notifier).set(
-                    AdvancePaymentResultState(
-                      orderId: 'ORD-001',
-                      bannerTitle: banner?.title ?? '',
-                      deliveryPriority: second.priority ?? '',
-                      deliveryTime: second.deliveryTime ?? '',
-                      total: total,
-                      paid: paid,
-                      status: option == PayOption.full ? 'Fully paid' : 'Advance paid',
-                    ),
-                  );
-
-                  AppRoutes.pushNamed(AppRoutes.orderSuccessScreen);
-                },
-              radius: BorderRadiusGeometry.circular(12),
-            ).pad()
         
         
         
           ],
         ).pad(),
       ),
+      bottomNavigationBar:  AppButton(
+        title: 'Proceed to pay',
+        onTap: (){
+
+          final banner = ref.read(selectedBannerProvider);
+          final second = ref.read(secondFormProvider);
+          final total = ref.read(priceSummaryProvider).total;
+          final option = ref.read(paymentOptionProvider);
+          final paid = option == PayOption.advance ? (total / 2).round() : total;
+
+          ref.read(orderResultProvider.notifier).set(
+            AdvancePaymentResultState(
+              orderId: 'ORD-001',
+              bannerTitle: banner?.title ?? '',
+              deliveryPriority: second.priority ?? '',
+              deliveryTime: second.deliveryTime ?? '',
+              total: total,
+              paid: paid,
+              status: option == PayOption.full ? 'Fully paid' : 'Advance paid',
+            ),
+          );
+
+          AppRoutes.pushNamed(AppRoutes.orderSuccessScreen);
+        },
+        radius: BorderRadiusGeometry.circular(12),
+      ).pad(),
     );
   }
 }

@@ -10,10 +10,13 @@ import 'package:banner_app/features/auth/signup/view/signup_screen.dart';
 import 'package:banner_app/features/auth/verify_mail_phone_otp/view/number_mail_otp_screen.dart';
 import 'package:banner_app/features/category/selected_category_banner/view/selected_cat_screen.dart';
 import 'package:banner_app/features/category/selected_template/view/selected_template_screen.dart';
+import 'package:banner_app/features/coupons/view/coupon_home/coupons_screen.dart';
+import 'package:banner_app/features/coupons/view/coupondetails/coupon_details_screen.dart';
 import 'package:banner_app/features/downloads/image_preview/image_preview.dart';
 import 'package:banner_app/features/downloads/model/download_model.dart';
 import 'package:banner_app/features/downloads/view/download_screen.dart';
 import 'package:banner_app/features/home/models/banner_model.dart';
+import 'package:banner_app/features/home/seeAll_screens/upcoming_see_all.dart';
 import 'package:banner_app/features/home/views/home_screen.dart';
 import 'package:banner_app/features/home_search/view/search_screen.dart';
 import 'package:banner_app/features/main/main_screen.dart';
@@ -33,6 +36,7 @@ import 'package:banner_app/features/profile/delete_account/delete_account_screen
 import 'package:banner_app/features/profile/profile_home_screen/views/profile_home_screen.dart';
 import 'package:banner_app/features/request/model/request_modal.dart';
 import 'package:banner_app/features/request/view/request_screen.dart';
+import 'package:banner_app/features/savedbanner/views/saved_banner_screen.dart';
 import 'package:banner_app/features/upload/view/preview_screen_with_photo.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -75,6 +79,10 @@ class AppRoutes {
   static const cancellationByUserScreen = "/cancellationByUserScreen";
   static const webViewScreen = "/webViewScreen";
   static const deleteAccountScreen = "/deleteAccountScreen";
+  static const couponsScreen = "/couponsScreen";
+  static const couponDetailsScreen = "/couponDetailsScreen";
+  static const savedBannerScreen = "/savedBannerScreen";
+  static const upcomingSeeAll = "/upcomingSeeAll";
 
 
 
@@ -143,6 +151,16 @@ class AppRoutes {
        ),
 
        GoRoute(
+         path: '/upcomingSeeAll',
+         name: upcomingSeeAll,
+         builder: (context, state) {
+           final args = state.extra as SeeAllType?;
+           return UpcomingSeeAll(type: args ?? SeeAllType.none,);
+         }
+       ),
+
+
+       GoRoute(
          path: '/selectedTemplateScreen',
          name: selectedTemplateScreen,
          builder: (context, state) {
@@ -162,6 +180,7 @@ class AppRoutes {
 
            builder: (context, state) {
              final category = state.extra as PreferenceModel;
+
              return CategoryBannerScreen(category: category,);
            },
        ),
@@ -295,6 +314,28 @@ class AppRoutes {
            builder: (context, state) => DeleteAccountScreen()
        ),
 
+       GoRoute(
+         path: '/couponsScreen',
+         name: couponsScreen,
+         builder: (context, state) {
+           final isFromForm = state.extra as bool? ?? false;
+           return CouponsScreen(isFromForm: isFromForm);
+         },
+       ),
+       GoRoute(
+           path: '/couponDetailsScreen',
+           name: couponDetailsScreen,
+           builder: (context, state) {
+             final isFromForm = state.extra as bool? ?? false;
+             return CouponDetailsScreen(isFromForm: isFromForm,);
+           }
+       ),
+
+       GoRoute(
+           path: '/savedBannerScreen',
+           name: savedBannerScreen,
+           builder: (context, state) => SavedBannerScreen()
+       ),
      ]
  );
 

@@ -10,7 +10,8 @@ import 'package:flutter/material.dart';
 class BannerItemCard extends StatelessWidget {
   final BannerModel item;
   final VoidCallback onTap;
-  const BannerItemCard({super.key, required this.item, required this.onTap});
+  final double width;
+  const BannerItemCard({super.key, required this.item, required this.onTap, this.width = 160,});
 
 
 
@@ -21,7 +22,7 @@ class BannerItemCard extends StatelessWidget {
       child: Stack(
         children:[
           Container(
-            width: 160,
+            width: width,
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
               color: AppColors.white,
@@ -36,9 +37,14 @@ class BannerItemCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(8),
                       child: AppCachedNetworkImage(imageUrl: item.imageUrl),
                     ),
+                  const SizedBox(height: 8),
+                  AppText(
+                    text:'off ${item.offer?.toStringAsFixed(0)}%',
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.greenColor,
+                  ),
 
-
-                  const SizedBox(height: 12),
                   AppText(
                     text: item.title,
                     fontSize: 14,
@@ -59,8 +65,8 @@ class BannerItemCard extends StatelessWidget {
 
           if (item.isPremium)
             Positioned(
-              top: 5,
-              right: 10,
+              top: 10,
+              right: 6,
               child: AppIconWidget(assetPath: AssetImages.premiumbadge),
             ),
         ]

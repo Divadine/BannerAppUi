@@ -69,7 +69,7 @@ class _FirstFormScreenState extends ConsumerState<FirstFormScreen> {
     final photo = ref.watch(customPhotoProvider);
     final banner = widget.banner ?? ref.watch(selectedBannerProvider);
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.bg,
       appBar: CustomAppBar(
         title: 'Order',
         titleColor: AppColors.white,

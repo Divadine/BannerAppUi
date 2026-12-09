@@ -201,7 +201,9 @@ class _ProfileHomeScreenState extends ConsumerState<ProfileHomeScreen> {
                     icon: AssetImages.mycoupons,
                     title: 'My Coupons',
                     subtitle: 'Available and used coupons',
-                    onTap: () {  },
+                    onTap: () {
+                      AppRoutes.pushNamed(AppRoutes.couponsScreen);
+                    },
                     trailingIcon: AssetImages.forwardIcon,
                   ),
                   MyActivitiesWidget(
@@ -215,7 +217,9 @@ class _ProfileHomeScreenState extends ConsumerState<ProfileHomeScreen> {
                     icon: AssetImages.savedbanner,
                     title: 'Saved Banners',
                     subtitle: 'Your saved banner designs',
-                    onTap: () {  },
+                    onTap: () {
+                      AppRoutes.pushNamed(AppRoutes.savedBannerScreen);
+                    },
                     trailingIcon: AssetImages.forwardIcon,
                   ),
                 ],

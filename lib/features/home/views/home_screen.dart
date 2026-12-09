@@ -130,7 +130,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           final offer = state.offers[index];
                           return OfferBanner(
                             item: offer,
-                            onExplore: () => controller.onExplore(offer),
+                            onExplore: () => controller.onExplore(),
                           ).padHorizontal(16);
                         },
                       ),

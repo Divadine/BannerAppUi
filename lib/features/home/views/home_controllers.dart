@@ -2,6 +2,7 @@
 import 'package:banner_app/core/routes/app_routes.dart';
 import 'package:banner_app/features/home/models/banner_model.dart';
 import 'package:banner_app/features/home/models/offer_model.dart';
+import 'package:banner_app/features/home/seeAll_screens/upcoming_see_all.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -31,19 +32,19 @@ class HomeControllers {
 
 
   void onSeeAllUpcoming() {
-
+    AppRoutes.pushNamed(AppRoutes.upcomingSeeAll,arguments: SeeAllType.upcoming,);
   }
 
   void onSeeAllPopular() {
-
+    AppRoutes.pushNamed(AppRoutes.upcomingSeeAll,arguments: SeeAllType.popular,);
   }
 
   void onBannerTap(BannerModel item) {
-     AppRoutes.pushNamed(AppRoutes.selectedTemplateScreen,arguments: item,);
+    AppRoutes.pushNamed(AppRoutes.selectedTemplateScreen,arguments: item,);
   }
 
-  void onExplore(OfferModel item) {
-    // AppRoutes.pushNamed(AppRoutes.categoryScreen);
+  void onExplore() {
+     AppRoutes.pushNamed( AppRoutes.upcomingSeeAll, arguments: SeeAllType.popular,);
   }
 
   void dispose() {

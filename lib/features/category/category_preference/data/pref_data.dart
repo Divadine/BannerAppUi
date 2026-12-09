@@ -12,6 +12,7 @@
        'https://fastly.picsum.photos/id/222/400/300.jpg?hmac=8tRkwWGjYy5QLj4IS6e2JP2ZNKA5HYlH5u4Z0bx5HgQ',
        categoryId: 'Political',
        subCategory: 'Party Promotion',
+       offer: 20
      ),
      BannerModel(
        id: 'pol_2',
@@ -22,6 +23,7 @@
        isPremium: true,
        categoryId: 'Political',
        subCategory: 'Election Campaign',
+         offer: 30
      ),
    ];
 
@@ -34,6 +36,7 @@
        'https://fastly.picsum.photos/id/222/400/300.jpg?hmac=8tRkwWGjYy5QLj4IS6e2JP2ZNKA5HYlH5u4Z0bx5HgQ',
        categoryId: 'Religion',
        subCategory: 'Ayudha pooja',
+       offer: 40
      ),
      BannerModel(
        id: 'rel_2',
@@ -44,6 +47,7 @@
        isPremium: true,
        categoryId: 'Religion',
        subCategory: 'Navaratri',
+       offer: 70
      ),
    ];
 
@@ -56,6 +60,7 @@
        'https://fastly.picsum.photos/id/222/400/300.jpg?hmac=8tRkwWGjYy5QLj4IS6e2JP2ZNKA5HYlH5u4Z0bx5HgQ',
        categoryId: 'Business & Corporate',
        subCategory: 'Shop Opening',
+       offer: 67
      ),
      BannerModel(
        id: 'biz_2',
@@ -65,6 +70,7 @@
        'https://fastly.picsum.photos/id/222/400/300.jpg?hmac=8tRkwWGjYy5QLj4IS6e2JP2ZNKA5HYlH5u4Z0bx5HgQ',
        categoryId: 'Business & Corporate',
        subCategory: 'Offers',
+       offer: 25
      ),
    ];
 
@@ -77,6 +83,7 @@
        'https://fastly.picsum.photos/id/222/400/300.jpg?hmac=8tRkwWGjYy5QLj4IS6e2JP2ZNKA5HYlH5u4Z0bx5HgQ',
        categoryId: 'Achievements & Events',
        subCategory: 'Awards',
+       offer: 45
      ),
      BannerModel(
        id: 'ach_2',
@@ -86,6 +93,7 @@
        'https://fastly.picsum.photos/id/222/400/300.jpg?hmac=8tRkwWGjYy5QLj4IS6e2JP2ZNKA5HYlH5u4Z0bx5HgQ',
        categoryId: 'Achievements & Events',
        subCategory: 'Events',
+       offer: 56
      ),
    ];
 
@@ -98,6 +106,7 @@
        'https://fastly.picsum.photos/id/222/400/300.jpg?hmac=8tRkwWGjYy5QLj4IS6e2JP2ZNKA5HYlH5u4Z0bx5HgQ',
        categoryId: 'Health',
        subCategory: 'Medical Camp',
+       offer: 44
      ),
      BannerModel(
        id: 'hlt_2',
@@ -107,6 +116,7 @@
        'https://fastly.picsum.photos/id/222/400/300.jpg?hmac=8tRkwWGjYy5QLj4IS6e2JP2ZNKA5HYlH5u4Z0bx5HgQ',
        categoryId: 'Health',
        subCategory: 'Awareness',
+       offer: 23
      ),
    ];
 
@@ -120,6 +130,7 @@
        isPremium: true,
        categoryId: 'Personal & Family',
        subCategory: 'Birthday',
+       offer: 99
      ),
      BannerModel(
        id: 'per_2',
@@ -129,6 +140,7 @@
        'https://fastly.picsum.photos/id/222/400/300.jpg?hmac=8tRkwWGjYy5QLj4IS6e2JP2ZNKA5HYlH5u4Z0bx5HgQ',
        categoryId: 'Personal & Family',
        subCategory: 'Wedding',
+       offer: 100
      ),
    ];
 
