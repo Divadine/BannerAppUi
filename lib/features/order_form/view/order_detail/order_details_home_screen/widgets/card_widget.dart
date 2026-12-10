@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:banner_app/core/shared_widgets/app_catched_network_image.dart';
 import 'package:banner_app/core/shared_widgets/app_text.dart';
+import 'package:banner_app/core/shared_widgets/auth_change_text.dart';
 import 'package:banner_app/core/themes/app_colors.dart';
 import 'package:banner_app/core/utils/app_ui_helper.dart';
 import 'package:banner_app/features/home/models/banner_model.dart';
@@ -19,6 +20,8 @@ class CardWidget extends StatelessWidget {
   final double? progress;
   final double? imageHeight;
   final double? imageWidth;
+  final String? issue;
+  final VoidCallback? onTap;
 
 
   const CardWidget({
@@ -31,63 +34,76 @@ class CardWidget extends StatelessWidget {
     this.priority,
     this.progress,
     this.imageHeight = 120,
-    this.imageWidth,
+    this.imageWidth, this.issue, this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        border: Border.all(color: AppColors.textFieldBorder,width: 1.5),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        spacing: 10,
-        crossAxisAlignment: .start,
-        children: [
-          ClipRRect(
-            child: localPath != null
-                ? Image.file(
-              File(localPath!),
-              height: imageHeight,
-              width: double.infinity,
-              fit: BoxFit.cover,
-            )
-                : AppCachedNetworkImage(
-              imageUrl: imageUrl,
-              height: imageHeight,
-              width: double.infinity,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border.all(color: AppColors.textFieldBorder,width: 1.5),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          spacing: 10,
+          crossAxisAlignment: .start,
+          children: [
+            ClipRRect(
+              child: localPath != null
+                  ? Image.file(
+                File(localPath!),
+                height: imageHeight,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              )
+                  : AppCachedNetworkImage(
+                imageUrl: imageUrl,
+                height: imageHeight,
+                width: double.infinity,
+              ),
             ),
-          ),
-          // ClipRRect(child: AppCachedNetworkImage(imageUrl:imageUrl,height: imageHeight ?? 200,width: double.infinity,)),
+            // ClipRRect(child: AppCachedNetworkImage(imageUrl:imageUrl,height: imageHeight ?? 200,width: double.infinity,)),
 
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              AppText(text:orderId ?? '',fontSize: 16,fontWeight: FontWeight.w600,),
-              const Spacer(),
-              PriorityChip(priority:priority  ?? ''),
-              //AppText(text:priority ?? '',fontSize: 16,fontWeight: FontWeight.w600,),
-            ],
-          ),
-          
-          AppText(text: title,fontWeight: FontWeight.w500,fontSize: 14,),
-          AppText(text: subTitle ?? '',fontWeight: FontWeight.w400,fontSize: 12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                AppText(text:orderId ?? '',fontSize: 16,fontWeight: FontWeight.w600,),
+                const Spacer(),
+                if(issue == null)
+                PriorityChip(priority:priority  ?? ''),
+                //AppText(text:priority ?? '',fontSize: 16,fontWeight: FontWeight.w600,),
+              ],
+            ),
 
+            AppText(text: title,fontWeight: FontWeight.w500,fontSize: 14,),
+            AppText(text: subTitle ?? '',fontWeight: FontWeight.w400,fontSize: 12),
 
-          if(progress != null)
-          LinearProgressIndicator(
-            borderRadius: BorderRadiusGeometry.circular(15),
-            value: progress,
-            valueColor: AlwaysStoppedAnimation(AppColors.button),
+            if(issue != null)
+            Row(
+              children: [
+                AppText(text: 'Issue : ',fontWeight: FontWeight.w400,fontSize: 12,color: AppColors.primaryButton),
+                Expanded(child: AppText(text: issue ?? '',fontWeight: FontWeight.w400,fontSize: 12,color: AppColors.greyText)),
 
-            backgroundColor: AppColors.textFieldBorder,
-            color: AppColors.button,
-            minHeight: 4,
-          )
+                AppText(text: '24 Sep 2026',fontSize: 12,fontWeight: FontWeight.w400,)
+              ],
+            ),
 
-        ],
-      ).pad(),
+            if(progress != null && issue!.isEmpty)
+            LinearProgressIndicator(
+              borderRadius: BorderRadiusGeometry.circular(15),
+              value: progress,
+              valueColor: AlwaysStoppedAnimation(AppColors.button),
+
+              backgroundColor: AppColors.textFieldBorder,
+              color: AppColors.button,
+              minHeight: 4,
+            )
+
+          ],
+        ).pad(),
+      ),
     );
   }
 }

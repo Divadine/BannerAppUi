@@ -7,7 +7,8 @@ class BannerModel {
   final String? categoryId;
   final String? subCategory;
   final double? offer;
+  final String? issue;
 
   const BannerModel({
-    required this.id, required this.title, required this.price,  this.imageUrl = '',  this.isPremium = false,  this.categoryId,  this.subCategory, this.offer});
+    required this.id, required this.title, required this.price,  this.imageUrl = '',  this.isPremium = false,  this.categoryId,  this.subCategory, this.offer, this.issue});
 }

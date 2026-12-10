@@ -42,7 +42,7 @@ class _SavedBannerScreenState extends ConsumerState<SavedBannerScreen> {
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
                     crossAxisSpacing: 10,mainAxisSpacing: 10,
-                    childAspectRatio: 0.9
+                    childAspectRatio: 0.75
                 ),
                 itemCount:HomeData.popular.length,
                 itemBuilder: (context,index){

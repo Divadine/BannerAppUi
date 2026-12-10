@@ -21,7 +21,6 @@ class AppDialogue {
     Color? color
   }) async {
     final result = await showDialog(
-
       context: context,
       barrierDismissible: false,
       builder: (context) {

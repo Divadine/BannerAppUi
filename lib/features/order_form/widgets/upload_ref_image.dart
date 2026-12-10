@@ -9,6 +9,7 @@ import 'package:banner_app/core/shared_widgets/app_text.dart';
 import 'package:banner_app/core/themes/app_colors.dart';
 import 'package:banner_app/core/utils/app_ui_helper.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
 import 'file_chip.dart';
 
@@ -34,15 +35,42 @@ class UploadRefImage extends StatelessWidget {
   }
 
   Widget image(File photo) {
-    return Center(
-      child: FileChip(
-        file: photo,
-        onTap: onTapPhoto,
-        onRemove: onRemove,
-      ).pad(15),
-    );
+    return Padding(
+      padding: const EdgeInsets.all(15),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: Stack(
+          children: [
+            Image.file(
+              photo,
+              width: double.infinity,
+              height: 200,
+              fit: BoxFit.cover,
+            ),
 
+            Positioned(
+              top: 10,
+              right: 8,
+              child: GestureDetector(
+                onTap: onRemove,
+                child: AppIconWidget(assetPath: AssetImages.imageClose,size: 30,),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
+  // Widget image(File photo) {
+  //   return Center(
+  //     child: FileChip(
+  //       file: photo,
+  //       onTap: onTapPhoto,
+  //       onRemove: onRemove,
+  //     ).pad(15),
+  //   );
+  //
+  // }
 
   Widget noImage() {
 

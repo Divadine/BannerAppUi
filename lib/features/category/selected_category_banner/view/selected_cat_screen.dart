@@ -124,7 +124,7 @@ class _CategoryBannerScreenState extends ConsumerState<CategoryBannerScreen> {
                 crossAxisCount: 2,
                 crossAxisSpacing: 14,
                 mainAxisSpacing: 14,
-                childAspectRatio: 0.78,
+                childAspectRatio: 0.75,
               ),
               itemBuilder: (context, index) {
                 final banner = banners[index];

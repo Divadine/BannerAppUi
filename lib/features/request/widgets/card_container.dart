@@ -1,5 +1,7 @@
 
+import 'package:banner_app/core/images/asset_images.dart';
 import 'package:banner_app/core/shared_widgets/app_catched_network_image.dart';
+import 'package:banner_app/core/shared_widgets/app_icon_widget.dart';
 import 'package:banner_app/core/shared_widgets/app_text.dart';
 import 'package:banner_app/core/themes/app_colors.dart';
 import 'package:banner_app/core/utils/app_ui_helper.dart';
@@ -12,7 +14,8 @@ import 'package:flutter/material.dart';
 class CardContainer extends StatelessWidget {
   final RequestModal requestData;
   final VoidCallback onTap;
-  const CardContainer({super.key, required this.requestData, required this.onTap});
+  final bool isTicket;
+  const CardContainer({super.key, required this.requestData, required this.onTap,this.isTicket = false});
 
   @override
   Widget build(BuildContext context) {
@@ -40,18 +43,26 @@ class CardContainer extends StatelessWidget {
                     ),
                 ),
 
-                Column(
-
-                  crossAxisAlignment: .start,
-                  children: [
-                    AppText(text:requestData.orderId ,color: AppColors.button,fontWeight: FontWeight.w500,fontSize: 12,),
-                    const SizedBox(height: 4),
-                    AppText(text: requestData.title,fontSize: 14,fontWeight: FontWeight.w500,),
-                    const SizedBox(height: 4),
-                    AppText(text: requestData.subtitle,fontSize: 12,fontWeight: FontWeight.w400),
-                    const SizedBox(height: 4),
-                    StatusContainer(status: requestData.status,)
-                  ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: .start,
+                    children: [
+                      AppText(text:requestData.orderId ,color: AppColors.button,fontWeight: FontWeight.w500,fontSize: 12,),
+                      const SizedBox(height: 4),
+                      AppText(text: requestData.title,fontSize: 14,fontWeight: FontWeight.w500,),
+                      const SizedBox(height: 4),
+                      AppText(text: requestData.subtitle,fontSize: 12,fontWeight: FontWeight.w400),
+                      const SizedBox(height: 4),
+                      Row(
+                        mainAxisAlignment: .spaceBetween,
+                        children: [
+                          StatusContainer(status: requestData.status,),
+                          if(isTicket)
+                          AppIconWidget(assetPath: AssetImages.go,),
+                        ],
+                      ),
+                    ],
+                  ),
                 )
 
 

@@ -15,6 +15,7 @@ import 'package:banner_app/features/coupons/view/coupondetails/coupon_details_sc
 import 'package:banner_app/features/downloads/image_preview/image_preview.dart';
 import 'package:banner_app/features/downloads/model/download_model.dart';
 import 'package:banner_app/features/downloads/view/download_screen.dart';
+import 'package:banner_app/features/drafts/view/draft_home_screen.dart';
 import 'package:banner_app/features/home/models/banner_model.dart';
 import 'package:banner_app/features/home/seeAll_screens/upcoming_see_all.dart';
 import 'package:banner_app/features/home/views/home_screen.dart';
@@ -37,6 +38,12 @@ import 'package:banner_app/features/profile/profile_home_screen/views/profile_ho
 import 'package:banner_app/features/request/model/request_modal.dart';
 import 'package:banner_app/features/request/view/request_screen.dart';
 import 'package:banner_app/features/savedbanner/views/saved_banner_screen.dart';
+import 'package:banner_app/features/tickets/data/ticket_home_data.dart';
+import 'package:banner_app/features/tickets/views/app_related_issue/app_ticket_form1.dart';
+import 'package:banner_app/features/tickets/views/order_related_issue/order_ticket_form1.dart';
+import 'package:banner_app/features/tickets/views/order_related_issue/user_ordered_screen.dart';
+import 'package:banner_app/features/tickets/views/ticket_details_screen/ticket_details_screen.dart';
+import 'package:banner_app/features/tickets/views/ticket_home_screen/ticket_home_sceen.dart';
 import 'package:banner_app/features/upload/view/preview_screen_with_photo.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -83,6 +90,12 @@ class AppRoutes {
   static const couponDetailsScreen = "/couponDetailsScreen";
   static const savedBannerScreen = "/savedBannerScreen";
   static const upcomingSeeAll = "/upcomingSeeAll";
+  static const ticketsScreen = "/ticketsScreen";
+  static const userOrderedScreen = "/userOrderedScreen";
+  static const createOrderTicketForm1 = "/createOrderTicketForm1";
+  static const createAppTicketForm1 = "/createAppTicketForm1";
+  static const ticketDetailsScreen = "/ticketDetailsScreen";
+  static const draftHomeScreen = "/draftHomeScreen";
 
 
 
@@ -335,6 +348,44 @@ class AppRoutes {
            path: '/savedBannerScreen',
            name: savedBannerScreen,
            builder: (context, state) => SavedBannerScreen()
+       ),
+
+       GoRoute(
+           path: '/ticketsScreen',
+           name: ticketsScreen,
+           builder: (context, state) => TicketsHomeScreen()
+       ),
+       GoRoute(
+           path: '/userOrderedScreen',
+           name: userOrderedScreen,
+           builder: (context, state) => UserOrderedScreen()
+       ),
+       GoRoute(
+           path: '/createOrderTicketForm1',
+           name: createOrderTicketForm1,
+           builder: (context, state) {
+             final args = state.extra as RequestModal;
+             return CreateOrderTicketForm(requestData: args,);
+           }
+       ),
+       GoRoute(
+           path: '/createAppTicketForm1',
+           name: createAppTicketForm1,
+           builder: (context, state) => AppTicketForm1()
+       ),
+
+       GoRoute(
+           path: '/draftHomeScreen',
+           name: draftHomeScreen,
+           builder: (context, state) => DraftHomeScreen()
+       ),
+       GoRoute(
+           path: '/ticketDetailsScreen',
+           name: ticketDetailsScreen,
+           builder: (context, state) {
+             final args = state.extra as String;
+             return TicketDetailsScreen(banners: banners.firstWhere((element) => element.id == args),);
+           }
        ),
      ]
  );

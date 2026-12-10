@@ -99,7 +99,7 @@ class _ThirdFormScreenState extends ConsumerState<ThirdFormScreen> {
             fieldWidget: UploadRefImage(
               photo: state.photo,
               onUpload: notifier.pickImage,
-              onRemove: notifier.removePhoto,
+                onRemove: notifier.removePhoto,
               onTapPhoto: () {  },
             ),
         ),

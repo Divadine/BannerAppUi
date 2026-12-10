@@ -95,7 +95,9 @@ class _ViewDetailsScreenState extends ConsumerState<ViewDetailsScreen> {
         ),
         actions: [
           GestureDetector(
-            onTap: (){},
+            onTap: (){
+              AppRoutes.pushNamed(AppRoutes.ticketsScreen);
+            },
               child: AppIconWidget(
                 assetPath: AssetImages.ticketsBanner,
               )
@@ -110,7 +112,7 @@ class _ViewDetailsScreenState extends ConsumerState<ViewDetailsScreen> {
             CardWidget(
               imageUrl: banner?.imageUrl ?? '',
               localPath: photo,
-              title: 'Baby Birthday', // title: photo != null ? 'Custom Banner' : (banner?.title ?? 'Banner'),
+              title: 'Baby Birthday',
               progress: 0.5,
               orderId: 'ord-001',
               priority: second.priority,

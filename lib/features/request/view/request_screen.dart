@@ -59,7 +59,7 @@ class _RequestScreenState extends ConsumerState<RequestScreen> {
             ),
           ),
           Expanded(
-            child:_selectedTab == 0? RequestWidget(isDownload: false,) :RequestWidget(isDownload: true,)  , //AppIconWidget(assetPath: AssetImages.nodownloads,size: 200,)
+            child:_selectedTab == 0? RequestWidget(isDownload: false,isTicket: false,) :RequestWidget(isDownload: true,isTicket: false,)  , //AppIconWidget(assetPath: AssetImages.nodownloads,size: 200,)
           ),
         ],
       ),

@@ -11,6 +11,7 @@ class AssetImages {
   static const String success = "assets/images/success.png";
   static const String nodownloads = "assets/images/nodownloads.png";
   static const String nodownloads1 = "assets/images/nodownloads1.png";
+  static const String noDraft = "assets/images/noDraft.png";
 
 
 
@@ -97,6 +98,13 @@ class AssetImages {
   static const String deleteDialog = "assets/images/deleteDialog.svg";
   static const String totalSavings = "assets/images/totalSavings.svg";
   static const String totalCoupons = "assets/images/totalCoupons.svg";
+  static const String floatingAdd = "assets/images/floatingAdd.svg";
+  static const String appIssue = "assets/images/appIssue.svg";
+  static const String orderIssue = "assets/images/orderIssue.svg";
+  static const String go = "assets/images/go.svg";
+  static const String appTicket = "assets/images/appTicket.svg";
+  static const String imageClose = "assets/images/imageClose.svg";
+  static const String threeDots = "assets/images/threeDots.svg";
 
 
 }

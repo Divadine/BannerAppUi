@@ -194,7 +194,9 @@ class _ProfileHomeScreenState extends ConsumerState<ProfileHomeScreen> {
                     icon: AssetImages.mytickets,
                     title: 'My Tickets',
                     subtitle: 'View your suport tickets',
-                    onTap: () {  },
+                    onTap: () {
+                      AppRoutes.pushNamed(AppRoutes.ticketsScreen);
+                    },
                     trailingIcon: AssetImages.forwardIcon,
                   ),
                   MyActivitiesWidget(
@@ -210,7 +212,9 @@ class _ProfileHomeScreenState extends ConsumerState<ProfileHomeScreen> {
                     icon: AssetImages.mydrafts,
                     title: 'My Drafts',
                     subtitle: 'Continue your designs',
-                    onTap: () {  },
+                    onTap: () {
+                      AppRoutes.pushNamed(AppRoutes.draftHomeScreen);
+                    },
                     trailingIcon: AssetImages.forwardIcon,
                   ),
                   MyActivitiesWidget(
