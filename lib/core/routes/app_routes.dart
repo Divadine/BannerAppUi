@@ -8,8 +8,12 @@ import 'package:banner_app/features/auth/otp/view/login_otp_screen.dart';
 import 'package:banner_app/features/auth/profile/view/profile_screen.dart';
 import 'package:banner_app/features/auth/signup/view/signup_screen.dart';
 import 'package:banner_app/features/auth/verify_mail_phone_otp/view/number_mail_otp_screen.dart';
+import 'package:banner_app/features/banner_previews/view/banner_preview_screen.dart';
+import 'package:banner_app/features/call/view/%20booked_call_screen/view/booked_call_screen.dart';
+import 'package:banner_app/features/call/view/call_home_screen/view/call_request_screen.dart';
 import 'package:banner_app/features/category/selected_category_banner/view/selected_cat_screen.dart';
 import 'package:banner_app/features/category/selected_template/view/selected_template_screen.dart';
+import 'package:banner_app/features/chat/view/chat_screen.dart';
 import 'package:banner_app/features/coupons/view/coupon_home/coupons_screen.dart';
 import 'package:banner_app/features/coupons/view/coupondetails/coupon_details_screen.dart';
 import 'package:banner_app/features/downloads/image_preview/image_preview.dart';
@@ -21,6 +25,7 @@ import 'package:banner_app/features/home/seeAll_screens/upcoming_see_all.dart';
 import 'package:banner_app/features/home/views/home_screen.dart';
 import 'package:banner_app/features/home_search/view/search_screen.dart';
 import 'package:banner_app/features/main/main_screen.dart';
+import 'package:banner_app/features/notification/view/notification_screen.dart';
 import 'package:banner_app/features/order_form/view/firstform/first_form_screen.dart';
 import 'package:banner_app/features/order_form/view/fourthform/fourth_form_screen.dart';
 import 'package:banner_app/features/order_form/view/order_cancellation/view/cancellation_by_user_screen.dart';
@@ -96,6 +101,11 @@ class AppRoutes {
   static const createAppTicketForm1 = "/createAppTicketForm1";
   static const ticketDetailsScreen = "/ticketDetailsScreen";
   static const draftHomeScreen = "/draftHomeScreen";
+  static const bannerPreviewScreen = "/bannerPreviewScreen";
+  static const callRequestScreen = "/callRequestScreen";
+  static const bookedCallScreen = "/bookedCallScreen";
+  static const notificationScreen = "/notificationScreen";
+  static const chatScreen = "/chatScreen";
 
 
 
@@ -386,6 +396,37 @@ class AppRoutes {
              final args = state.extra as String;
              return TicketDetailsScreen(banners: banners.firstWhere((element) => element.id == args),);
            }
+       ),
+
+
+       GoRoute(
+           path: '/bannerPreviewScreen',
+           name: bannerPreviewScreen,
+           builder: (context, state) => BannerPreviewScreen()
+       ),
+
+       GoRoute(
+           path: '/callRequestScreen',
+           name: callRequestScreen,
+           builder: (context, state) => CallRequestScreen()
+       ),
+
+       GoRoute(
+           path: '/bookedCallScreen',
+           name: bookedCallScreen,
+           builder: (context, state) => BookedCallScreen()
+       ),
+
+       GoRoute(
+           path: '/notificationScreen',
+           name: notificationScreen,
+           builder: (context, state) => NotificationScreen()
+       ),
+
+       GoRoute(
+           path: '/chatScreen',
+           name: chatScreen,
+           builder: (context, state) => ChatScreen()
        ),
      ]
  );

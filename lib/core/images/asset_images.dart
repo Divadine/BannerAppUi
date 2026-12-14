@@ -12,6 +12,8 @@ class AssetImages {
   static const String nodownloads = "assets/images/nodownloads.png";
   static const String nodownloads1 = "assets/images/nodownloads1.png";
   static const String noDraft = "assets/images/noDraft.png";
+  static const String noNotitfication = "assets/images/noNotitfication.png";
+  static const String admin = "assets/images/admin.png";
 
 
 
@@ -105,6 +107,41 @@ class AssetImages {
   static const String appTicket = "assets/images/appTicket.svg";
   static const String imageClose = "assets/images/imageClose.svg";
   static const String threeDots = "assets/images/threeDots.svg";
+  static const String eyeNoBg = "assets/images/eyeNoBg.svg";
+  static const String calenderBanner = "assets/images/calenderBanner.svg";
+  static const String video = "assets/images/video.svg";
+  static const String point = "assets/images/point.svg";
+  static const String clipBanner = "assets/images/clipBanner.svg";
+  static const String sendMsgBanner = "assets/images/sendMsgBanner.svg";
+  static const String micChat = "assets/images/micChat.svg";
+  static const String playAudio = "assets/images/playAudio.svg";
+  static const String pauseAudio = "assets/images/pauseAudio.svg";
+
+
+
+  ///editing
+  static const String text = "assets/images/text.svg";
+  static const String shapes = "assets/images/shapes.svg";
+  static const String qr = "assets/images/qr.svg";
+  static const String picture = "assets/images/picture.svg";
+  static const String pencil = "assets/images/pencil.svg";
+  static const String headerIcon = "assets/images/headerIcon.svg";
+  static const String alignIcon = "assets/images/alignIcon.svg";
+  static const String colorPlateIcon = "assets/images/colorPlateIcon.svg";
+  static const String curveIcon = "assets/images/curveIcon.svg";
+  static const String editIcon = "assets/images/editIcon.svg";
+  static const String fontsIcon = "assets/images/fontsIcon.svg";
+  static const String gradientIcon = "assets/images/gradientIcon.svg";
+  static const String moveIcon = "assets/images/moveIcon.svg";
+  static const String perspectiveIcon = "assets/images/perspectiveIcon.svg";
+  static const String resizeIcon = "assets/images/resizeIcon.svg";
+  static const String rotateIcon = "assets/images/rotateIcon.svg";
+  static const String shadowIcon = "assets/images/shadowIcon.svg";
+  static const String strokeIcon = "assets/images/strokeIcon.svg";
+  static const String leftAlignIcon = "assets/images/leftAlignIcon.svg";
+  static const String rightAlignIcon = "assets/images/rightAlignIcon.svg";
+
+
 
 
 }

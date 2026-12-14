@@ -22,6 +22,7 @@ class CardWidget extends StatelessWidget {
   final double? imageWidth;
   final String? issue;
   final VoidCallback? onTap;
+  final bool isCallBooked;
 
 
   const CardWidget({
@@ -35,6 +36,7 @@ class CardWidget extends StatelessWidget {
     this.progress,
     this.imageHeight = 120,
     this.imageWidth, this.issue, this.onTap,
+    this.isCallBooked = false
   });
 
   @override
@@ -71,7 +73,8 @@ class CardWidget extends StatelessWidget {
               children: [
                 AppText(text:orderId ?? '',fontSize: 16,fontWeight: FontWeight.w600,),
                 const Spacer(),
-                if(issue == null)
+
+                if(issue == null && !isCallBooked )
                 PriorityChip(priority:priority  ?? ''),
                 //AppText(text:priority ?? '',fontSize: 16,fontWeight: FontWeight.w600,),
               ],
@@ -90,7 +93,7 @@ class CardWidget extends StatelessWidget {
               ],
             ),
 
-            if(progress != null && issue!.isEmpty)
+            if(progress != null &&  issue == null || (progress != null && issue!.isEmpty))
             LinearProgressIndicator(
               borderRadius: BorderRadiusGeometry.circular(15),
               value: progress,

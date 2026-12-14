@@ -28,6 +28,12 @@ class AppColors {
   static const Color progressColor = Color(0xffCBD5E1);
   static const Color requestBg = Color(0xffEFF2FE);
   static const Color bg = Color(0xffF8F8F8);
+  static const Color greenShade = Color(0xffDFF8E8);
+  static const Color orangeShade = Color(0xffD97706);
+  static const Color redShade = Color(0xffFDEBEC);
+  static const Color orangeLightShade = Color(0xffFCF0E3);
+  static const Color notificationBg = Color(0xff5F78F7);
+  static const Color selectedMsgBg = Color(0xffD5D7FE);
 
 
 }

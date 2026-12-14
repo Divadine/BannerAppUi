@@ -26,6 +26,7 @@ class HomeControllers {
 
   void onNotificationTap() {
 
+    AppRoutes.pushNamed(AppRoutes.notificationScreen);
   }
 
   void onOfferChanged(int index) => notifier.onOfferChanged(index);

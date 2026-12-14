@@ -60,7 +60,14 @@ class _ViewDetailsScreenState extends ConsumerState<ViewDetailsScreen> {
           AppRoutes.pushNamed(AppRoutes.cancellationByUserScreen);
         },
         showDot: true),
-    OrderAction(label: 'Message', icon: AssetImages.chatBanner, onTap: (){},showDot: true),
+    OrderAction(
+        label: 'Message',
+        icon: AssetImages.chatBanner,
+        onTap: (){
+          AppRoutes.pushNamed(AppRoutes.chatScreen);
+        },
+        showDot: true
+    ),
     OrderAction(label: 'Call us', icon: AssetImages.callBanner, onTap: (){},showDot: true),
     OrderAction(
         label: 'Correction',
@@ -349,14 +356,18 @@ class _ViewDetailsScreenState extends ConsumerState<ViewDetailsScreen> {
 
             OrderInfoSection(),
 
-            AppButton(
-                title: 'Waiting for preview',
-                onTap: (){}
-            ).pad()
+
 
           ],
         ),
       ),
+      bottomNavigationBar:  AppButton(
+          prefixIcon: AssetImages.eyeNoBg,
+          title: 'Waiting for preview',
+          onTap: (){
+            AppRoutes.pushNamed(AppRoutes.bannerPreviewScreen);
+          }
+      ).pad(),
     );
   }
 }

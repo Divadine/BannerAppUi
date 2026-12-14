@@ -63,8 +63,6 @@ class _ProfileHomeScreenState extends ConsumerState<ProfileHomeScreen> {
         child: Column(
         
           children: [
-            SizedBox(height: 20,),
-        
             Container(
              decoration: BoxDecoration(
                color: AppColors.white,
