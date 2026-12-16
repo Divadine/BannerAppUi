@@ -110,7 +110,7 @@ class AppUtils {
     }
 
     if (value.length != 10) {
-      return "Mobile number must be 10 digits";
+      return "Invalid Mobile Number or Email ";
     }
 
     if (!RegExp(r'^[6-9][0-9]{9}$').hasMatch(value)) {

@@ -113,7 +113,7 @@ class AppRoutes {
 
  static final GoRouter  router =  GoRouter(
      navigatorKey: AppUtils.navigatorKey,
-   initialLocation: mainScreen,
+   initialLocation: onBoardingScreen,
      routes: [
        GoRoute(
            path: '/mainScreen',

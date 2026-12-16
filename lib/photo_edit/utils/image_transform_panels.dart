@@ -5,6 +5,8 @@ import 'package:banner_app/core/shared_widgets/app_icon_widget.dart';
 import 'package:banner_app/core/themes/app_colors.dart';
 import 'package:banner_app/photo_edit/providers/add_image_provider.dart';
 import 'package:banner_app/photo_edit/providers/image_transform_provider.dart';
+import 'package:banner_app/photo_edit/providers/selected_shape_provider.dart';
+import 'package:banner_app/photo_edit/providers/shape_provider.dart';
 import 'package:banner_app/photo_edit/providers/text_provider.dart';
 import 'package:banner_app/photo_edit/widgets/prespective_panel.dart';
 import 'package:flutter/material.dart';
@@ -428,7 +430,99 @@ class TextRotatePanel extends ConsumerWidget {
 
 
 
+// ───────────────────────── SHAPE: MOVE ─────────────────────────
+class ShapeMovePanel extends ConsumerWidget {
+  const ShapeMovePanel({super.key});
+  static const double step = 5;
 
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final id = ref.watch(selectedShapeProvider);
+    if (id == null) return const SizedBox.shrink();
+    final n = ref.read(shapeProvider.notifier);
+    return _arrows(
+      up: () => n.nudge(id, 0, -step),
+      down: () => n.nudge(id, 0, step),
+      left: () => n.nudge(id, -step, 0),
+      right: () => n.nudge(id, step, 0),
+    );
+  }
+}
+
+// ───────────────────────── SHAPE: SIZE ─────────────────────────
+class ShapeSizePanel extends ConsumerWidget {
+  const ShapeSizePanel({super.key});
+  static const double _min = 40, _max = 300;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final id = ref.watch(selectedShapeProvider);
+    final s = ref.watch(shapeProvider).where((e) => e.id == id).firstOrNull;
+    if (s == null) return const SizedBox.shrink();
+
+    final percent =
+    ((s.width - _min) / (_max - _min) * 100).clamp(0.0, 100.0).toDouble();
+
+    return _shell(
+      _PanelSlider(
+        value: percent,
+        onChanged: (v) => ref
+            .read(shapeProvider.notifier)
+            .setWidth(s.id, _min + v / 100 * (_max - _min)),
+      ),
+    );
+  }
+}
+
+// ───────────────────────── SHAPE: ROTATE ─────────────────────────
+class ShapeRotatePanel extends ConsumerWidget {
+  const ShapeRotatePanel({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final id = ref.watch(selectedShapeProvider);
+    final s = ref.watch(shapeProvider).where((e) => e.id == id).firstOrNull;
+    if (s == null) return const SizedBox.shrink();
+
+    final percent = (s.rotation / pi * 100).clamp(-100.0, 100.0).toDouble();
+
+    return _shell(
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Row(
+          children: [
+            Expanded(
+              child: SliderTheme(
+                data: SliderTheme.of(context).copyWith(
+                  trackHeight: 8,
+                  activeTrackColor: _blue,
+                  inactiveTrackColor: Colors.grey.shade300,
+                  thumbColor: Colors.white,
+                  overlayShape: SliderComponentShape.noOverlay,
+                  thumbShape: RingThumbShape(AppColors.button),
+                ),
+                child: Slider(
+                  value: percent,
+                  min: -100,
+                  max: 100,
+                  onChanged: (v) => ref
+                      .read(shapeProvider.notifier)
+                      .rotateShape(s.id, v / 100 * pi),
+                ),
+              ),
+            ),
+            SizedBox(
+              width: 44,
+              child: Text('${percent.round()}%',
+                  textAlign: TextAlign.right,
+                  style: const TextStyle(fontSize: 11)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 class _PanelSlider extends StatelessWidget {
   final double value; // 0..100

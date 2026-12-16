@@ -1,5 +1,7 @@
+import 'package:banner_app/core/themes/app_colors.dart';
 import 'package:banner_app/photo_edit/providers/add_image_provider.dart';
 import 'package:banner_app/photo_edit/providers/image_effects_provider.dart';
+import 'package:banner_app/photo_edit/widgets/prespective_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
@@ -64,16 +66,13 @@ class _ImagePerspectivePanelState extends ConsumerState<ImagePerspectivePanel> {
             children: [
               Expanded(
                 child: SliderTheme(
-                  data: SliderTheme.of(context).copyWith(
-                    trackHeight: 3,
-                    activeTrackColor: _blue,
-                    inactiveTrackColor: Colors.grey.shade300,
-                    thumbColor: Colors.white,
+                  data: SliderThemeData(
+                    trackHeight: 10,
+                    activeTrackColor: AppColors.button,
+                    inactiveTrackColor: AppColors.greyColor,
                     overlayShape: SliderComponentShape.noOverlay,
-                    thumbShape: const RoundSliderThumbShape(
-                      enabledThumbRadius: 7,
-                      elevation: 0,
-                    ),
+                    thumbShape: RingThumbShape(AppColors.button),
+
                   ),
                   child: Slider(
                     value: percent.toDouble(),

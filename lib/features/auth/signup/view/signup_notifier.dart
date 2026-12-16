@@ -18,14 +18,27 @@ class SignupNotifier  extends Notifier<SignupState>{
     state = state.copyWith(name: name, clearNameError: true);
   }
   Future<bool> signUp() async {
-    final number = AppUtils.validateMobileNumber(state.number);
-    final name = AppUtils.validateName(state.name);
 
-    state = state.copyWith(numberError: number, nameError: name);
+    final nameError = AppUtils.validateName(state.name.trim());
+    final value = state.number.trim();
 
-    if (number != null || name != null) {
+    String? numberError;
+
+    if(value.isEmpty){
+      numberError = 'Please enter email or mobile number';
+    }else if(value.contains('@')){
+      numberError = AppUtils.validateEmail(value);
+    }else{
+      numberError = AppUtils.validateMobileNumber(value);
+    }
+
+    state = state.copyWith(nameError: nameError, numberError: numberError);
+
+    if(nameError != null || numberError != null){
       return false;
     }
+
     return true;
+
   }
 }

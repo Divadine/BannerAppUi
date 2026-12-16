@@ -37,14 +37,14 @@ class EditTextProperty extends ConsumerWidget{
                   data: SliderThemeData(
 
                     activeTrackColor: AppColors.button,
-                    inactiveTrackColor: AppColors.white,
+                    inactiveTrackColor: AppColors.textFieldBorder,
                     overlayShape: SliderComponentShape.noOverlay,
                      thumbShape: RingThumbShape(AppColors.button),
                   ),
                   child: Slider(
                     max: 1,
                     //min: 0.1,
-                    inactiveColor: Colors.green,
+                    inactiveColor: AppColors.greyColor,
                       thumbColor: Colors.white,
                       activeColor: AppColors.button,
                       value: layer.opacity,

@@ -6,6 +6,7 @@ import 'package:banner_app/core/themes/app_colors.dart';
 import 'package:banner_app/core/utils/app_ui_helper.dart';
 import 'package:banner_app/photo_edit/providers/add_image_provider.dart';
 import 'package:banner_app/photo_edit/providers/image_provider.dart';
+import 'package:banner_app/photo_edit/providers/layers_provider.dart';
 import 'package:banner_app/photo_edit/providers/pencil_provider.dart';
 import 'package:banner_app/photo_edit/providers/qr_provider.dart';
 import 'package:banner_app/photo_edit/providers/selected_shape_provider.dart';
@@ -26,7 +27,7 @@ class AppBarWidget extends ConsumerWidget implements PreferredSizeWidget{
   @override
   Widget build(BuildContext context,WidgetRef ref){
 
-
+    final layersOpen = ref.watch(layersOpenProvider);
     return CustomAppBar(
 
       backgroundColor: AppColors.pureWhite,
@@ -44,7 +45,7 @@ class AppBarWidget extends ConsumerWidget implements PreferredSizeWidget{
               ref.read(selectedShapeProvider.notifier).selectShape(null);
               ref.read(selectedTextProvider.notifier).selectedText(null);
               ref.read(imagProvider.notifier).clearImage;
-
+              ref.read(imagProvider.notifier).clearImage();
               AppRoutes.pop();
             } ,
             icon: Icon(Icons.close,)
@@ -58,8 +59,19 @@ class AppBarWidget extends ConsumerWidget implements PreferredSizeWidget{
             icon: Icon(Icons.redo,)
         ),
         IconButton(
-            onPressed: (){},
-            icon: AppIconWidget(assetPath: AssetImages.headerIcon)
+          onPressed: () {
+            final n = ref.read(layersOpenProvider.notifier);
+            n.state = !n.state;
+          },
+          style: IconButton.styleFrom(
+            backgroundColor: layersOpen
+                ? AppColors.primaryButton.withValues(alpha: 0.12)
+                : Colors.transparent,
+          ),
+          icon: AppIconWidget(
+            assetPath: AssetImages.headerIcon,
+            color: layersOpen ? AppColors.primaryButton : AppColors.black,
+          ),
         ),
 
         Spacer(),

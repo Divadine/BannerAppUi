@@ -110,8 +110,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                   textController: numberController,
                   onSubmit: (v){},
                   onChange: signUpRead.onNumberType,
-                  textInputType: TextInputType.phone,
-                  maxLength: 10,
+                  textInputType: TextInputType.emailAddress,
+
 
                 )
             ).pad(10),

@@ -97,9 +97,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     textController: numberController,
                     onSubmit: (_) => {},
                     onChange: loginRead.onNumberType,
-                    textInputType: TextInputType.phone,
-                    maxLength: 10,
-                    //validator: (v) => AppUtils.validateMobileNumber(v),
+                    textInputType: TextInputType.emailAddress,
+
+
                   )
               ).pad(15),
 

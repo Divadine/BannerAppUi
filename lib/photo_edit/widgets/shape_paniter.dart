@@ -6,20 +6,50 @@ class ShapePainter extends CustomPainter {
   final ShapeType type;
   final Color color;
   final Color? strokeColor;
+  final double strokeWidth;
+  final Color? shadowColor;
+  final double shadowBlur;
+  final Offset shadowOffset;
 
-  ShapePainter({required this.type, required this.color, this.strokeColor});
+  ShapePainter({
+    required this.type,
+    required this.color,
+    this.strokeColor,
+    this.strokeWidth = 1.5,
+    this.shadowColor,
+    this.shadowBlur = 4,
+    this.shadowOffset = Offset.zero,
+  });
+
+  Path pathOf(Size s) => _pathFor(type, s);
 
   @override
   void paint(Canvas canvas, Size size) {
-     final fill = Paint()..color = color..style = PaintingStyle.fill;
     final path = _pathFor(type, size);
-    canvas.drawPath(path, fill);
-    if (strokeColor != null) {
-      final stroke = Paint()
-        ..color = strokeColor!
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.5;
-      canvas.drawPath(path, stroke);
+
+    if (shadowColor != null) {
+      canvas.save();
+      canvas.translate(shadowOffset.dx, shadowOffset.dy);
+      canvas.drawPath(
+        path,
+        Paint()
+          ..color = shadowColor!
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, shadowBlur),
+      );
+      canvas.restore();
+    }
+
+    canvas.drawPath(path, Paint()..color = color..style = PaintingStyle.fill);
+
+    if (strokeColor != null && strokeWidth > 0) {
+      canvas.drawPath(
+        path,
+        Paint()
+          ..color = strokeColor!
+          ..style = PaintingStyle.stroke
+          ..strokeJoin = StrokeJoin.round
+          ..strokeWidth = strokeWidth,
+      );
     }
   }
 
@@ -65,6 +95,25 @@ class ShapePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant ShapePainter old) =>
-      old.type != type || old.color != color || old.strokeColor != strokeColor;
+  bool shouldRepaint(covariant ShapePainter o) =>
+      o.type != type ||
+          o.color != color ||
+          o.strokeColor != strokeColor ||
+          o.strokeWidth != strokeWidth ||
+          o.shadowColor != shadowColor ||
+          o.shadowBlur != shadowBlur ||
+          o.shadowOffset != shadowOffset;
+}
+
+/// Clips a child (the image) to the shape outline.
+class ShapeClipper extends CustomClipper<Path> {
+  final ShapeType type;
+  ShapeClipper(this.type);
+
+  @override
+  Path getClip(Size size) =>
+      ShapePainter(type: type, color: Colors.black).pathOf(size);
+
+  @override
+  bool shouldReclip(covariant ShapeClipper old) => old.type != type;
 }

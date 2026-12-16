@@ -21,17 +21,17 @@ class TextLayersView extends ConsumerWidget {
           Positioned(
             left: layer.offset.dx,
             top: layer.offset.dy,
-            child: _TextItem(layer: layer, selected: layer.id == selectedId),
+            child: TextItem(layer: layer, selected: layer.id == selectedId),
           ),
       ],
     );
   }
 }
 final Map<String, GlobalKey> textKeys = {};
-class _TextItem extends ConsumerWidget {
+class TextItem extends ConsumerWidget {
   final TextModel layer;
   final bool selected;
-   _TextItem({required this.layer, required this.selected});
+   TextItem({required this.layer, required this.selected});
 
   Matrix4 perspectiveMatrix(double h, double v) {
     const maxAngle = 0.6;

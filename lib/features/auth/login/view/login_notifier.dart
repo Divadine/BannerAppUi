@@ -16,12 +16,31 @@ class LoginNotifier  extends Notifier<LoginState>{
   }
 
   Future<bool> login() async {
-    final error = AppUtils.validateMobileNumber(state.number);
-    if(error != null) {
+
+    final value = state.number.trim();
+
+    if(value.isEmpty){
+      state = state.copyWith(errorText: 'Please enter a number');
+      return false;
+    }
+
+    String? error;
+    
+    if(value.contains('@')){
+      error = AppUtils.validateEmail(value);
+    }else{
+      error = AppUtils.validateMobileNumber(value);
+    }
+
+    if(error != null){
       state = state.copyWith(errorText: error);
       return false;
     }
+
+    state = state.copyWith(clearError: true);
+
     return true;
+
   }
 
 

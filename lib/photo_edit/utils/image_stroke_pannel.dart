@@ -2,6 +2,7 @@ import 'package:banner_app/core/themes/app_colors.dart';
 import 'package:banner_app/photo_edit/providers/add_image_provider.dart';
 import 'package:banner_app/photo_edit/providers/image_stroke_provider.dart';
 import 'package:banner_app/photo_edit/widgets/color_picker.dart';
+import 'package:banner_app/photo_edit/widgets/prespective_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -103,12 +104,22 @@ class ImageStrokePanel extends ConsumerWidget {
         Row(
           children: [
             Expanded(
-              child: Slider(
-                value: size,
-                min: 0,
-                max: 100,
-                activeColor: AppColors.button,
-                onChanged: setSize,
+              child: SliderTheme(
+                data: SliderThemeData(
+                  trackHeight: 10,
+                  activeTrackColor: AppColors.button,
+                  inactiveTrackColor: AppColors.greyColor,
+                  overlayShape: SliderComponentShape.noOverlay,
+                  thumbShape: RingThumbShape(AppColors.button),
+
+                ),
+                child: Slider(
+                  value: size,
+                  min: 0,
+                  max: 100,
+                  activeColor: AppColors.button,
+                  onChanged: setSize,
+                ),
               ),
             ),
             Padding(
