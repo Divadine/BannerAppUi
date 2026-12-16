@@ -1,0 +1,1 @@
+enum PictureTab { edit, color, move, size, rotate, perspective, shadow }

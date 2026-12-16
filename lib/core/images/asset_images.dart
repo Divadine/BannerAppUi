@@ -140,6 +140,23 @@ class AssetImages {
   static const String strokeIcon = "assets/images/strokeIcon.svg";
   static const String leftAlignIcon = "assets/images/leftAlignIcon.svg";
   static const String rightAlignIcon = "assets/images/rightAlignIcon.svg";
+  static const String takePhoto = "assets/images/takePhoto.svg";
+  static const String uploadGallery = "assets/images/uploadGallery.svg";
+  static const String move = "assets/images/move.svg";
+  static const String size = "assets/images/size.svg";
+  static const String rotate = "assets/images/rotate.svg";
+  static const String gradient = "assets/images/gradient.svg";
+  static const String stroke = "assets/images/stroke.svg";
+  static const String prespective = "assets/images/prespective.svg";
+  static const String shadow = "assets/images/shadow.svg";
+  static const String crop = "assets/images/crop.svg";
+  static const String filters = "assets/images/filters.svg";
+  static const String rotateVertical = "assets/images/rotateVertical.svg";
+  static const String rotateHorizontal = "assets/images/rotateHorizontal.svg";
+  static const String penDraw = "assets/images/penDraw.svg";
+  static const String markerDraw = "assets/images/markerDraw.svg";
+  static const String highlightDraw = "assets/images/highlightDraw.svg";
+  static const String eraserDraw = "assets/images/eraserDraw.svg";
 
 
 

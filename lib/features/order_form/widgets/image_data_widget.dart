@@ -1,4 +1,7 @@
 
+import 'dart:io';
+
+import 'package:banner_app/core/shared_widgets/app_catched_network_image.dart';
 import 'package:banner_app/core/shared_widgets/app_text.dart';
 import 'package:banner_app/core/themes/app_colors.dart';
 import 'package:banner_app/core/utils/app_ui_helper.dart';
@@ -13,6 +16,7 @@ class ImageDataWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final path = banner?.editedImagePath;
     return Container(
       width: double.infinity,
 
@@ -27,10 +31,11 @@ class ImageDataWidget extends StatelessWidget {
             decoration: BoxDecoration(
               //border: Border.all(color: AppColors.greyText)
             ),
-            child: ClipRRect(
+            child:
+            ClipRRect(
                 borderRadius: BorderRadius.circular(16),
-                child: CachedNetworkImage(
-                  imageUrl: banner?.imageUrl ?? '' ,
+                child: AppCachedNetworkImage(
+                  imageUrl: path ?? banner?.imageUrl ?? '' ,
                   width: 100,
                   height: 100,
                   fit: BoxFit.cover,

@@ -50,6 +50,7 @@ import 'package:banner_app/features/tickets/views/order_related_issue/user_order
 import 'package:banner_app/features/tickets/views/ticket_details_screen/ticket_details_screen.dart';
 import 'package:banner_app/features/tickets/views/ticket_home_screen/ticket_home_sceen.dart';
 import 'package:banner_app/features/upload/view/preview_screen_with_photo.dart';
+import 'package:banner_app/photo_edit/main_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -106,6 +107,7 @@ class AppRoutes {
   static const bookedCallScreen = "/bookedCallScreen";
   static const notificationScreen = "/notificationScreen";
   static const chatScreen = "/chatScreen";
+  static const mainScreenPhoto = "/mainScreenPhoto";
 
 
 
@@ -427,6 +429,16 @@ class AppRoutes {
            path: '/chatScreen',
            name: chatScreen,
            builder: (context, state) => ChatScreen()
+       ),
+
+       GoRoute(
+         path: '/mainScreenPhoto',
+         name: mainScreenPhoto,
+         builder: (context, state) {
+           final banner = state.extra as BannerModel;
+
+           return MainScreenPhoto( banner: banner, );
+         },
        ),
      ]
  );

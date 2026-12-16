@@ -126,7 +126,12 @@ class _SelectedTemplateScreenState extends ConsumerState<SelectedTemplateScreen>
 
             const SizedBox(height: 20),
 
-            AppButton(title: 'Use this Template', onTap: (){},bgColor: AppColors.primaryButton,prefixIcon:AssetImages.usethistemplate),
+            AppButton(
+                title: 'Use this Template',
+                onTap: (){
+                  AppRoutes.pushNamed(AppRoutes.mainScreenPhoto,arguments: banner);
+            },
+                bgColor: AppColors.primaryButton,prefixIcon:AssetImages.usethistemplate),
             const SizedBox(height: 10),
             AppButton(
                 title: 'Skip to Order',

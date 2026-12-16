@@ -34,6 +34,10 @@ class AppColors {
   static const Color orangeLightShade = Color(0xffFCF0E3);
   static const Color notificationBg = Color(0xff5F78F7);
   static const Color selectedMsgBg = Color(0xffD5D7FE);
+  static const Color pureWhite = Color(0xffFFFFFF);
+  static const Color editBg = Color(0xffF0F5FC);
+  static const Color propertiesBg = Color(0xffF2F4FF);
+
 
 
 }
