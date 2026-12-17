@@ -20,7 +20,9 @@ class ProfileNotifier  extends Notifier<ProfileState>{
 
 
   }
-
+  void mobileNumberVerify(String number){
+    state = state.copyWith(number:number, );
+  }
 
   void alternateNumberVerify(String number){
     state = state.copyWith(alternateNumber:number,isAlternateNumberVerified: true );

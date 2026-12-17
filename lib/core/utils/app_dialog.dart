@@ -1,5 +1,6 @@
 import 'package:banner_app/core/images/asset_images.dart';
 import 'package:banner_app/core/routes/app_routes.dart';
+import 'package:banner_app/core/services/app_preferences.dart';
 import 'package:banner_app/core/shared_widgets/app_button.dart';
 import 'package:banner_app/core/shared_widgets/app_icon_widget.dart';
 import 'package:banner_app/core/shared_widgets/app_text.dart';
@@ -170,4 +171,69 @@ class _LogoutState extends ConsumerState<Logout> {
       ],
     );
   }
+}
+
+
+
+class SessionExpiredPopups extends StatefulWidget { // NEW
+  const SessionExpiredPopups({super.key}); // NEW
+
+  @override // NEW
+  State<SessionExpiredPopups> createState() => _SessionExpiredPopupState(); // NEW
+} // NEW
+
+class _SessionExpiredPopupState extends State<SessionExpiredPopups> { // NEW
+  bool _isProcessing = false; // NEW
+
+  Future<void> _handleLogout() async { // NEW
+    if (_isProcessing) return; // NEW
+    setState(() { // NEW
+      _isProcessing = true; // NEW
+    }); // NEW
+
+    try { // NEW
+      //await AppPreferences.logout(); // NEW
+      if (!mounted) return; // NEW
+      Navigator.of(context, rootNavigator: true).pop(); // NEW
+      AppRoutes.pushAndRemoveUntil(AppRoutes.loginScreen); // NEW
+    } finally { // NEW
+      if (mounted) { // NEW
+        setState(() { // NEW
+          _isProcessing = false; // NEW
+        }); // NEW
+      } // NEW
+    } // NEW
+  } // NEW
+
+  @override // NEW
+  Widget build(BuildContext context) { // NEW
+    return PopScope( // NEW
+      canPop: false, // NEW
+      child: AlertDialog( // NEW
+        title: const Text( // NEW
+          'Session Expired', // NEW
+          textAlign: TextAlign.center, // NEW
+        ), // NEW
+        content: const Text( // NEW
+          'Your account has been logged in on another device. For your security, your session on this device has expired. Please log in again to continue.', // NEW
+
+          textAlign: TextAlign.center, // NEW
+        ), // NEW
+        actionsAlignment: MainAxisAlignment.center, // NEW
+        actions: [ // NEW
+          SizedBox( // NEW
+            width: 140, // NEW
+            child: ElevatedButton( // NEW
+              style: ElevatedButton.styleFrom( // NEW
+                backgroundColor: AppColors.primaryButton, // NEW
+                foregroundColor: Colors.white, // NEW
+              ), // NEW
+              onPressed: _isProcessing ? null : _handleLogout, // NEW
+              child: const Text('OK'), // NEW
+            ), // NEW
+          ), // NEW
+        ], // NEW
+      ), // NEW
+    ); // NEW
+  } // NEW
 }

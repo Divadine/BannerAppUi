@@ -25,7 +25,8 @@ import 'package:image_picker/image_picker.dart';
 
 
 class ProfileScreen extends ConsumerStatefulWidget {
-  const ProfileScreen({super.key});
+  final bool isFromEdit;
+  const ProfileScreen({super.key, required this.isFromEdit});
 
   @override
   ConsumerState<ProfileScreen> createState() => _ProfileScreenState();
@@ -138,14 +139,31 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     title: 'Mobile Number',
                     fieldWidget: AppTextField(
                       hintText: 'Enter Mobile Number',
-                      readOnly: true,
+                      //readOnly: true,
                       textController: controller.numberController,
-                      suffixIcon: AppIconWidget(assetPath: AssetImages.lock).padRight(20),
+                      suffixIcon: widget.isFromEdit ?
+                      GestureDetector(
+                        onTap:widget.isFromEdit ? controller.mobileNumberChange: state.number.isEmpty ? null : controller.mobileNumberChange,
+                        child: AppContainer(
+                            color: AppColors.textFieldBorder,
+                            bgColor: state.isMobileNumberChanged ?AppColors.greyText : AppColors.button,
+                            width: 70,
+                            height: 40,
+                            widget: Center(child: AppText(text:state.isMobileNumberChanged ? '': 'Change',fontSize: 16, fontWeight: FontWeight.w400,textAlign: TextAlign.center,color: AppColors.white,))
+                        ).padRight(20),
+                      ) : AppIconWidget(assetPath: AssetImages.lock).padRight(20),
                       onChange: (v){},
                       onSubmit: (v){},
                     )
                 ),
-      
+
+                Row(
+                  spacing: 8,
+                  children: [
+                    AppIconWidget(assetPath: AssetImages.info,color: AppColors.greyText,),
+                    AppText(text: 'You can change again in 30 days.',color: AppColors.greyText,fontSize: 14,fontWeight: FontWeight.w400,),
+                  ],
+                ),
                 buildTextFieldWithHeading(
                     title: 'Alternate Mobile Number(Optional)',
                     fieldWidget: AppTextField(
@@ -155,13 +173,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         keyboardType: TextInputType.phone,
                         maxLength: 10,
                         suffixIcon: GestureDetector(
-                          onTap:state.isAlternateNumberVerified ? null : controller.verifyAlternateNumber,
+                          onTap:widget.isFromEdit ? controller.verifyAlternateNumber :state.isAlternateNumberVerified ? null : controller.verifyAlternateNumber,
                           child: AppContainer(
                               color: AppColors.textFieldBorder,
-                              bgColor: state.isAlternateNumberVerified ? AppColors.greenColor:AppColors.button,
+                              bgColor:widget.isFromEdit ?AppColors.button : state.isAlternateNumberVerified ? AppColors.greenColor:AppColors.button ,
                               width: 70,
                               height: 40,
-                              widget: Center(child: AppText(text: state.isAlternateNumberVerified ? 'Verified' : 'verify',fontSize: 16, fontWeight: FontWeight.w400,textAlign: TextAlign.center,color: AppColors.white,))
+                              widget: widget.isFromEdit ? Center(child: AppText(text: 'Change',fontSize: 16, fontWeight: FontWeight.w400,textAlign: TextAlign.center,color: AppColors.white,))
+                             : Center(child: AppText(text: state.isAlternateNumberVerified ? 'Verified' : 'verify',fontSize: 16, fontWeight: FontWeight.w400,textAlign: TextAlign.center,color: AppColors.white,))
                           ).padRight(20),
                         ),
       
@@ -169,7 +188,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         onSubmit: (v){}
                     )
                 ),
-      
+
+                Row(
+                  spacing: 8,
+                  children: [
+                    AppIconWidget(assetPath: AssetImages.info,color: AppColors.greyText,),
+                    AppText(text: 'You can change again in 30 days.',color: AppColors.greyText,fontSize: 14,fontWeight: FontWeight.w400,),
+                  ],
+                ),
                 buildTextFieldWithHeading(
                     title: 'Email',
                     fieldWidget: AppTextField(
@@ -177,13 +203,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         textController: controller.mailController,
                         readOnly: state.isMailVerified ? true : false,
                         suffixIcon: GestureDetector(
-                          onTap: state.isMailVerified ? null : controller.mailVerify,
+                          onTap: widget.isFromEdit ?controller.mailVerify :  state.isMailVerified ? null : controller.mailVerify,
                           child: AppContainer(
                               color: AppColors.textFieldBorder,
-                              bgColor: state.isMailVerified ?AppColors.greenColor : AppColors.button,
+                              bgColor: widget.isFromEdit ?AppColors.button :state.isMailVerified ?AppColors.greenColor : AppColors.button,
                               width: 70,
                               height: 40,
-                              widget: Center(child: AppText(text:state.isMailVerified ? 'Verified' : 'verify',fontSize: 16, fontWeight: FontWeight.w400,textAlign: TextAlign.center,color: AppColors.white,))
+                              widget: widget.isFromEdit ? Center(child: AppText(text: 'Change',fontSize: 16, fontWeight: FontWeight.w400,textAlign: TextAlign.center,color: AppColors.white,))
+                               : Center(child: AppText(text:state.isMailVerified ? 'Verified' : 'verify',fontSize: 16, fontWeight: FontWeight.w400,textAlign: TextAlign.center,color: AppColors.white,))
                           ).padRight(20),
                         ),
       
@@ -192,7 +219,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         onSubmit: (v){}
                     )
                 ),
-      
+
+                Row(
+                  spacing: 8,
+                  children: [
+                    AppIconWidget(assetPath: AssetImages.info,color: AppColors.greyText,),
+                    AppText(text: 'You can change again in 30 days.',color: AppColors.greyText,fontSize: 14,fontWeight: FontWeight.w400,),
+                  ],
+                ),
                 AppContainer(
                     color: AppColors.textFieldBorder,
       

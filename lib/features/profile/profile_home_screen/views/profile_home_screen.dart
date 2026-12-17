@@ -93,7 +93,9 @@ class _ProfileHomeScreenState extends ConsumerState<ProfileHomeScreen> {
                           height: 25,
                             width: 120,
                             title: 'Edit Profile',
-                            onTap: (){}
+                            onTap: (){
+                            AppRoutes.pushNamed(AppRoutes.profileScreen,arguments: true);
+                            }
                         )
                       ],
                     )

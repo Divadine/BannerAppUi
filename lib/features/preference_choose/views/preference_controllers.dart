@@ -25,7 +25,7 @@ class PreferenceControllers {
     if(error != null){
       AppSnackBar.show(context:ref.context , message: error);
     }else{
-      AppRoutes.pushNamed(AppRoutes.homeScreen);
+      AppRoutes.pushNamed(AppRoutes.mainScreen);
 
     }
 

@@ -38,6 +38,7 @@ import 'package:banner_app/features/order_form/view/secondform/second_form_scree
 import 'package:banner_app/features/order_form/view/thirdform/third_form_screen.dart';
 import 'package:banner_app/features/preference_choose/models/preference_model.dart';
 import 'package:banner_app/features/preference_choose/views/preference_screen.dart';
+import 'package:banner_app/features/profile/change_number/edit_change_number.dart';
 import 'package:banner_app/features/profile/delete_account/delete_account_screen.dart';
 import 'package:banner_app/features/profile/profile_home_screen/views/profile_home_screen.dart';
 import 'package:banner_app/features/request/model/request_modal.dart';
@@ -108,6 +109,7 @@ class AppRoutes {
   static const notificationScreen = "/notificationScreen";
   static const chatScreen = "/chatScreen";
   static const mainScreenPhoto = "/mainScreenPhoto";
+  static const editChangeNumber = "/editChangeNumber";
 
 
 
@@ -147,7 +149,13 @@ class AppRoutes {
        GoRoute(
          path: '/profileScreen',
          name: profileScreen,
-         builder: (context, state) => ProfileScreen(),
+         builder: (context, state) {
+           final isFromEdit = state.extra as bool? ?? false;
+
+           return ProfileScreen(
+             isFromEdit: isFromEdit,
+           );
+         },
        ),
        GoRoute(
          path: '/numberVerifyOtpScreen',
@@ -156,6 +164,13 @@ class AppRoutes {
            final args = state.extra as Map<String, dynamic>;
            return NumberVerifyOtpScreen(type: args['type'] as OTPType, maskedValue: args['maskedValue'] as String,);
          }
+       ),
+
+
+       GoRoute(
+         path: '/editChangeNumber',
+         name: editChangeNumber,
+         builder: (context, state) => EditChangeNumber(),
        ),
 
        GoRoute(

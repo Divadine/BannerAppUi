@@ -9,6 +9,7 @@ class ProfileState {
   final String? selectedState;
   final String? selectedCity;
   final XFile? selectedImage;
+  final bool isMobileNumberChanged;
   final bool isAlternateNumberVerified;
   final bool isMailVerified;
   final bool isProfileUpdated;
@@ -23,7 +24,7 @@ class ProfileState {
     this.selectedImage,
      this.isAlternateNumberVerified = false,
      this.isMailVerified = false,
-     this.isProfileUpdated = false,
+     this.isProfileUpdated = false,  this.isMobileNumberChanged = false,
   });
 
   ProfileState copyWith({
@@ -38,6 +39,7 @@ class ProfileState {
     bool? isAlternateNumberVerified,
     bool? isMailVerified,
     bool? isProfileUpdated,
+    bool? isMobileNumberChanged,
 
 }){
     return ProfileState(
@@ -51,6 +53,8 @@ class ProfileState {
       isAlternateNumberVerified: isAlternateNumberVerified ?? this.isAlternateNumberVerified,
       isMailVerified: isMailVerified ?? this.isMailVerified,
       isProfileUpdated: isProfileUpdated ?? this.isProfileUpdated,
+      isMobileNumberChanged: isMobileNumberChanged ?? this.isMobileNumberChanged,
+
     );
   }
 }

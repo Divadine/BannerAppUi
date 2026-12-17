@@ -20,8 +20,10 @@ class ProfileControllers {
   final TextEditingController numberController = TextEditingController();
   final TextEditingController alternateNumberController = TextEditingController();
   final TextEditingController mailController = TextEditingController();
+  final TextEditingController numberChangeController = TextEditingController();
 
   final picker = ImagePicker();
+
   late final  notifier = ref.read(profileProvider.notifier);
 
 
@@ -58,6 +60,21 @@ class ProfileControllers {
      }
    }
 
+   Future<void> mobileNumberChange() async {
+
+     final number = numberController.text.trim();
+     final error = AppUtils.validateMobileNumber(number);
+     if (error != null) {
+       AppSnackBar.show(context:  ref.context, message: error);
+       return;
+     }
+     final res = await AppRoutes.pushNamed(AppRoutes.editChangeNumber,arguments: {'type' : OTPType.mobile, 'maskedValue': number});
+
+     if(res == true && _isMounted()){
+       notifier.mobileNumberVerify(number);
+     }
+
+   }
 
    Future<void> mailVerify() async{
      final mail = mailController.text.trim();
@@ -97,6 +114,7 @@ class ProfileControllers {
     alternateNumberController.dispose();
     mailController.dispose();
   }
+
   void clearAllProfileData() {
 
     nameController.clear();

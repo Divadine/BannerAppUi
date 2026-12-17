@@ -110,7 +110,7 @@ class _FirstFormScreenState extends ConsumerState<FirstFormScreen> {
                             validator:(v) =>  AppUtils.validateName(v),
                             hintText: '',
                             textController: nameController,
-                            onChange:notifier.setName ,
+                            onChange:notifier.setName,
                             onSubmit: (v){}
                         )
                     ),
